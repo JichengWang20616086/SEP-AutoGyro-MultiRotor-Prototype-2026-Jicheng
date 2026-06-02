@@ -1,0 +1,8 @@
+.codex-ref/
+.codex-tmp/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
