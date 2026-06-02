@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-labelledby="title desc">
+  <title id="title">Experiment pipeline</title>
+  <desc id="desc">A test pipeline from propeller-off checks to outdoor testing and data analysis.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#06121f"/>
+      <stop offset="1" stop-color="#132a3f"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L9,3 L0,6 Z" fill="#b8d8f8"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="440" rx="18" fill="url(#bg)"/>
+  <text x="58" y="62" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="800">Testing pipeline</text>
+  <text x="58" y="94" fill="#b8d8f8" font-family="Segoe UI, Arial, sans-serif" font-size="18">Each stage unlocks the next one only after data and safety checks are complete.</text>
+  <g font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">
+    <g transform="translate(140 250)">
+      <rect x="-90" y="-78" width="180" height="156" rx="16" fill="#36cfc9" opacity="0.17" stroke="#36cfc9"/>
+      <text y="-26" fill="#ffffff" font-size="28">🔌</text>
+      <text y="10" fill="#ffffff" font-size="17" font-weight="800">Prop-off</text>
+      <text y="36" fill="#b8d8f8" font-size="13">wiring · IMU · failsafe</text>
+    </g>
+    <g transform="translate(355 250)">
+      <rect x="-90" y="-78" width="180" height="156" rx="16" fill="#ffcf5c" opacity="0.17" stroke="#ffcf5c"/>
+      <text y="-26" fill="#ffffff" font-size="28">⚙️</text>
+      <text y="10" fill="#ffffff" font-size="17" font-weight="800">Captive</text>
+      <text y="36" fill="#b8d8f8" font-size="13">thrust · heat · vibration</text>
+    </g>
+    <g transform="translate(570 250)">
+      <rect x="-90" y="-78" width="180" height="156" rx="16" fill="#ff8a4c" opacity="0.18" stroke="#ff8a4c"/>
+      <text y="-26" fill="#ffffff" font-size="28">🪢</text>
+      <text y="10" fill="#ffffff" font-size="17" font-weight="800">Tethered</text>
+      <text y="36" fill="#b8d8f8" font-size="13">low-risk spinning</text>
+    </g>
+    <g transform="translate(785 250)">
+      <rect x="-90" y="-78" width="180" height="156" rx="16" fill="#8a63d2" opacity="0.20" stroke="#bca5ff"/>
+      <text y="-26" fill="#ffffff" font-size="28">🌤️</text>
+      <text y="10" fill="#ffffff" font-size="17" font-weight="800">Outdoor</text>
+      <text y="36" fill="#b8d8f8" font-size="13">short controlled flights</text>
+    </g>
+    <g transform="translate(1000 250)">
+      <rect x="-90" y="-78" width="180" height="156" rx="16" fill="#4ee8ff" opacity="0.17" stroke="#4ee8ff"/>
+      <text y="-26" fill="#ffffff" font-size="28">📊</text>
+      <text y="10" fill="#ffffff" font-size="17" font-weight="800">Analysis</text>
+      <text y="36" fill="#b8d8f8" font-size="13">redesign evidence</text>
+    </g>
+  </g>
+  <g stroke="#b8d8f8" stroke-width="4" fill="none" marker-end="url(#arrow)" opacity="0.85">
+    <path d="M230 250 H265"/>
+    <path d="M445 250 H480"/>
+    <path d="M660 250 H695"/>
+    <path d="M875 250 H910"/>
+  </g>
+</svg>

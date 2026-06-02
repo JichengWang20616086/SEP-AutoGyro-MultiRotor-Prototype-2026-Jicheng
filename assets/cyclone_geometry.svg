@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Cyclone-Rotor-style geometry concept</title>
+  <desc id="desc">A conceptual top view of a three-arm spinning VTOL with airfoils, tip motors, and center pitch hub.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#081729"/>
+      <stop offset="1" stop-color="#162a46"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e8f7ff"/>
+      <stop offset="1" stop-color="#36cfc9"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect width="960" height="540" rx="16" fill="url(#bg)"/>
+  <text x="44" y="58" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="800">Baseline geometry</text>
+  <text x="44" y="88" fill="#b8d8f8" font-family="Segoe UI, Arial, sans-serif" font-size="17">Three winged rotating arms plus tip propulsion and a center pitch mechanism.</text>
+  <g transform="translate(520 292)" filter="url(#shadow)">
+    <circle r="185" fill="none" stroke="#36cfc9" stroke-width="2" stroke-dasharray="8 10" opacity="0.5"/>
+    <circle r="238" fill="none" stroke="#8a63d2" stroke-width="2" stroke-dasharray="14 14" opacity="0.35"/>
+    <g transform="rotate(-90)">
+      <rect x="-18" y="-172" width="36" height="172" rx="18" fill="#dffaff"/>
+      <path d="M-62 -152 C-36 -196 42 -196 70 -156 C28 -132 -24 -126 -62 -152 Z" fill="url(#wing)" stroke="#ffffff" stroke-width="3"/>
+      <circle cy="-184" r="24" fill="#ff8a4c" stroke="#fff4d7" stroke-width="4"/>
+    </g>
+    <g transform="rotate(30)">
+      <rect x="-18" y="-172" width="36" height="172" rx="18" fill="#dffaff"/>
+      <path d="M-62 -152 C-36 -196 42 -196 70 -156 C28 -132 -24 -126 -62 -152 Z" fill="url(#wing)" stroke="#ffffff" stroke-width="3"/>
+      <circle cy="-184" r="24" fill="#ff8a4c" stroke="#fff4d7" stroke-width="4"/>
+    </g>
+    <g transform="rotate(150)">
+      <rect x="-18" y="-172" width="36" height="172" rx="18" fill="#dffaff"/>
+      <path d="M-62 -152 C-36 -196 42 -196 70 -156 C28 -132 -24 -126 -62 -152 Z" fill="url(#wing)" stroke="#ffffff" stroke-width="3"/>
+      <circle cy="-184" r="24" fill="#ff8a4c" stroke="#fff4d7" stroke-width="4"/>
+    </g>
+    <circle r="48" fill="#13233a" stroke="#ffffff" stroke-width="5"/>
+    <circle r="18" fill="#ffcf5c"/>
+    <path d="M-70 -250 C-10 -294 92 -280 140 -220" fill="none" stroke="#ffcf5c" stroke-width="8" stroke-linecap="round"/>
+    <path d="M146 -210 L128 -214 L140 -228" fill="none" stroke="#ffcf5c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#dffaff">
+    <rect x="54" y="138" width="250" height="54" rx="12" fill="#36cfc9" opacity="0.16" stroke="#36cfc9"/>
+    <text x="76" y="171">🪶 Winged rotating arms</text>
+    <rect x="54" y="210" width="250" height="54" rx="12" fill="#ffcf5c" opacity="0.16" stroke="#ffcf5c"/>
+    <text x="76" y="243">⚙️ Center pitch servo</text>
+    <rect x="54" y="282" width="250" height="54" rx="12" fill="#ff8a4c" opacity="0.16" stroke="#ff8a4c"/>
+    <text x="76" y="315">🚀 Tip motors</text>
+    <rect x="54" y="354" width="250" height="54" rx="12" fill="#8a63d2" opacity="0.18" stroke="#bca5ff"/>
+    <text x="76" y="387">🧭 Phase-aware mixing</text>
+  </g>
+</svg>

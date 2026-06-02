@@ -1,110 +1,151 @@
-# Experiment Plan
+# 🧪 Experiment Plan
 
-## 1. Testing Philosophy
+<p align="center">
+  <img src="../assets/experiment_pipeline.svg" alt="Experiment pipeline" width="100%">
+</p>
 
-本项目采用逐级放权的实验策略：先证明一个小功能安全可靠，再进入下一个风险等级。任何一次测试都必须满足：
+## 🧭 1. Testing Philosophy
 
-- 测试前有明确目标和中止条件。
-- 测试中有人负责飞控/遥控，有人负责安全观察，有人负责记录。
-- 测试后立即保存日志、视频、参数和异常说明。
-- 如果出现不可解释的异常，停止进入下一阶段。
+Every test should answer one clear question. Every test should also have a clear abort rule.
 
-## 2. Phase A: Bench Tests Without Propellers
+The project uses staged risk:
 
-目标：确认电气系统、固件和机械限位不会在上电后立即造成危险。
+```text
+propeller-off checks
+        ↓
+captive propeller-on tests
+        ↓
+tethered spinning tests
+        ↓
+short outdoor tests
+        ↓
+data-driven redesign
+```
 
-| 测试项 | 方法 | 通过标准 |
+No stage should be skipped just because the aircraft "looks ready".
+
+---
+
+## 🔌 2. Phase A: Propeller-Off Bench Tests
+
+Goal: verify electronics, firmware, servo limits, and failsafe behavior before any propeller is installed.
+
+| Test | Method | Pass condition |
 | --- | --- | --- |
-| 电源检查 | 万用表检查电池、BEC、飞控和伺服电源 | 电压稳定，无异常发热 |
-| 遥控链路 | 检查通道映射、解锁、急停、模式开关 | 断开遥控时自动进入安全状态 |
-| IMU 方向 | 手动转动机体，观察姿态估计 | roll/pitch/yaw 方向和实际一致 |
-| 伺服限位 | 在无负载和装臂状态下扫角度 | 无卡滞、无撞限位、无过流 |
-| 电机方向 | 单个电机低速运行 | 电机编号、方向和混控表一致 |
-| 日志系统 | 记录一次完整上电和解锁过程 | 日志字段完整，时间戳可用 |
+| 🔋 Power check | Use a multimeter for battery, BEC, controller, and servo voltage | Stable voltage, no abnormal heat |
+| 📡 RC link | Check channel mapping, arming, kill switch, and mode switch | RC loss enters safe state |
+| 🧭 IMU direction | Rotate the aircraft by hand and observe attitude estimate | Roll, pitch, yaw directions are correct |
+| ⚙️ Servo limit | Sweep servo range with and without arm load | No binding, no hard limit impact |
+| 🚀 Motor order | Run one motor at a time with no propellers | Motor number and direction match the mixer |
+| 🧾 Logging | Record a complete power-on, arm, mode-switch, and disarm sequence | Required fields are present |
 
-## 3. Phase B: Captive Ground Tests With Propellers
+---
 
-目标：在固定或半固定状态下验证带桨系统。
+## ⚙️ 3. Phase B: Captive Propeller-On Tests
 
-| 测试项 | 方法 | 通过标准 |
+Goal: verify the powered aircraft while it is fixed or strongly constrained.
+
+| Test | Method | Pass condition |
 | --- | --- | --- |
-| 低油门推力 | 机体固定在测试架上，逐步增加油门 | 无异常振动、无松动、无过流 |
-| 伺服带载响应 | 低油门下小幅改变臂角 | 伺服不抖动、不失步、不超温 |
-| 旋转启动 | 低功率短时启动 spinning trend | 转速可控，结构没有异常声音 |
-| 急停 | 不同油门和模式下触发急停 | 所有电机和伺服进入预期状态 |
-| 温升检查 | 每次运行后测 ESC、电机、伺服、BEC | 温度低于团队设定限值 |
+| 🚀 Low-throttle thrust | Increase throttle slowly on a rigid test stand | No abnormal vibration or overcurrent |
+| ⚙️ Servo under load | Move pitch mechanism at low throttle | No servo jitter, binding, or overheating |
+| 🌀 Spin initiation | Attempt very short low-power spin trend | Spin is controllable and repeatable |
+| 🛑 Kill switch | Trigger emergency stop in multiple modes | Motors and servo enter expected safe behavior |
+| 🌡️ Thermal check | Measure ESC, motor, BEC, and servo temperature after each run | Below team-defined limits |
 
-建议每次带桨测试不超过 10 秒，确认安全后再逐步延长。
+Start with very short runs, such as 3 to 10 seconds. Increase duration only when the previous test is clean.
 
-## 4. Phase C: Tethered Indoor or Lab-Net Tests
+---
 
-目标：验证机体可以在受限空间内短时间产生升力并保持可控。
+## 🪢 4. Phase C: Tethered Tests
 
-测试顺序：
+Goal: generate low-risk lift and spinning-mode data.
 
-1. 普通三旋翼模式低高度系留悬停。
-2. 普通三旋翼模式高度保持或手动稳定。
-3. 低转速 spinning mode 进入和退出。
-4. 固定高度下比较普通模式和 spinning mode 的功率。
-5. 记录不同伺服角和转速下的高度变化。
+Recommended order:
 
-记录字段：
+1. 🛩️ Normal tricopter low-height tethered hover.
+2. 📏 Height-hold or manual low-height stabilization.
+3. 🌀 Low spin-rate spinning-mode entry and exit.
+4. ⚡ Power comparison between normal mode and spinning mode.
+5. ⚙️ Servo-angle sweep at limited throttle.
+6. 📊 Repeat test with at least three logs for consistency.
 
-- 电池电压、电流、估算功率。
-- 电机命令和可用 RPM。
-- 伺服命令角和估算实际角。
-- IMU 角速度，尤其是 yaw rate。
-- 高度数据，优先使用 lidar 或运动捕捉。
-- 视频，画面中要包含测试编号和安全环境。
+Required data:
 
-## 5. Phase D: Outdoor Tests
+| Field | Why |
+| --- | --- |
+| voltage and current | power and efficiency |
+| motor commands | control effort and saturation |
+| servo command | pitch schedule |
+| IMU gyro data | spin rate and vibration |
+| height data | lift and control behavior |
+| video | safety review and failure analysis |
 
-目标：在安全隔离区域验证真实风环境下的起飞、悬停、旋转和降落。
+---
 
-外场限制：
+## 🌤️ 5. Phase D: Outdoor Tests
 
-- 风速低于团队设定阈值，建议先从微风或无风开始。
-- 场地必须远离人员、车辆、建筑、树木和电线。
-- 所有旁观者在安全边界外。
-- 只允许白天、视距内、导师批准的测试。
-- 每次外场只改变一个变量，例如伺服角、转速目标或控制增益。
+Outdoor tests must happen in an isolated area with supervisor approval.
 
-推荐测试矩阵：
+Restrictions:
 
-| 编号 | 目标 | 最大风险 | 中止条件 |
+- 🌬️ low wind only for first tests;
+- 🧍 no people inside the safety boundary;
+- 🌳 no trees, poles, buildings, roads, or overhead wires nearby;
+- 👀 visual line of sight only;
+- 📝 one changed variable per test;
+- 🛑 pre-briefed abort conditions.
+
+Recommended outdoor matrix:
+
+| ID | Goal | Main risk | Abort condition |
 | --- | --- | --- | --- |
-| O-01 | 普通三旋翼短悬停 | 控制方向错误 | 漂移超过边界或高度异常 |
-| O-02 | 普通模式向前低速飞行 | 模式理解错误 | 无法稳定转向或电流异常 |
-| O-03 | 低转速 spinning mode | 高速旋转结构风险 | 转速不受控、振动异常、漂移过大 |
-| O-04 | spinning mode 高度保持 | 高度控制不足 | 高度误差超过阈值 |
-| O-05 | spinning mode 方向控制 | 相位估计错误 | 指令方向和实际响应不一致 |
-| O-06 | 降级测试仿真 | 推力不足 | 任何不可控姿态或高度损失 |
+| O-01 | Normal tricopter short hover | Wrong control direction | drift or height exceeds boundary |
+| O-02 | Normal low-speed forward flight | mode confusion | unstable steering or current spike |
+| O-03 | Low spin-rate spinning mode | structural vibration | uncontrolled spin, vibration, drift |
+| O-04 | Spinning-mode height behavior | lift mismatch | height error exceeds threshold |
+| O-05 | Direction command while spinning | phase estimate error | command response is inconsistent |
+| O-06 | Simulated degradation | insufficient control authority | any unstable attitude or height loss |
 
-真实关闭电机的容错测试只能在导师批准、低高度、隔离场地、具备备用降落策略时进行。第一轮建议先用限幅或仿真代替。
+Real motor shutdown tests should not be attempted in the first outdoor campaign. Use simulation or software limiting first.
 
-## 6. Data Analysis
+---
 
-每次测试后至少生成以下图表：
+## 📊 6. Data Analysis
 
-- 电压、电流、功率随时间变化。
-- yaw rate 或 spin rate 随时间变化。
-- 高度和高度误差随时间变化。
-- 电机命令和伺服命令随时间变化。
-- 普通模式和 spinning mode 的单位升力功耗对比。
+<p align="center">
+  <img src="../assets/data_dashboard.svg" alt="Data dashboard" width="100%">
+</p>
 
-建议把每次实验的结论写成三句话：
+Each serious test should produce:
 
-1. 本次想验证什么。
-2. 数据说明了什么。
-3. 下一次应该改变什么。
+- ⚡ voltage, current, and power plot;
+- 🌀 spin rate or yaw rate plot;
+- 📏 height and height error plot;
+- 🚀 motor command plot;
+- ⚙️ servo command plot;
+- 📳 vibration or gyro-noise summary;
+- 🧾 configuration record.
 
-## 7. Go/No-Go Rules
+Write conclusions in three sentences:
 
-不满足下面任意一条，都不允许进入下一阶段：
+1. 🎯 What did we try to prove?
+2. 📊 What did the data show?
+3. 🔁 What should change next?
 
-- 结构检查未完成。
-- 急停和失控保护未验证。
-- 日志不可用。
-- 带桨测试出现未解释的振动、过流、温升或控制方向问题。
-- 学生不能清楚说明测试目标和中止条件。
-- 没有导师或指定安全负责人在场。
+---
+
+## 🛑 7. Go/No-Go Rules
+
+<p align="center">
+  <img src="../assets/safety_envelope.svg" alt="Safety envelope" width="100%">
+</p>
+
+Do not move to the next stage if any of these are true:
+
+- structure check is incomplete;
+- kill switch or failsafe has not been tested;
+- logs are unavailable;
+- propeller-on tests show unexplained vibration, overcurrent, overheating, or wrong control direction;
+- students cannot explain the test objective and abort conditions;
+- no supervisor or safety lead is present for high-risk tests.

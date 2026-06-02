@@ -1,58 +1,73 @@
-# Bill of Materials
+# 📦 Baseline Bill of Materials
 
-本 BOM 是第一版复现清单，不锁定具体品牌。采购前必须根据实验室库存、预算、供应周期和安全要求更新。
+This BOM is a starting point for the first reproduction aircraft. It does **not** lock the team to specific brands. Update it after checking lab inventory, budget, local availability, and safety requirements.
 
-## 1. Airframe and Mechanical Parts
+<p align="center">
+  <img src="../assets/cyclone_geometry.svg" alt="Cyclone-Rotor geometry concept" width="100%">
+</p>
 
-| 类别 | 数量 | 要求 | 备注 |
+---
+
+## 🧱 1. Airframe and Mechanical Parts
+
+| Item | Qty | Requirement | Notes |
 | --- | ---: | --- | --- |
-| 中心轮毂打印件 | 1 set | 能安装轴承、伺服和三根旋臂 | 可参考公开 STL 或自制 |
-| 轮毂盖/电池座 | 1 set | 能固定电池和保护齿轮 | 需防止松脱 |
-| 碳纤维管 | 3 | 尺寸和公开设计相近 | 三根长度和质量尽量一致 |
-| 轴承 | 6 或更多 | 支撑三根旋臂转动 | 每根臂至少两个支撑点 |
-| 伺服齿轮/臂齿轮 | 1 set | 与中心伺服匹配 | 检查齿隙和磨损 |
-| 电机座 | 3 | 固定臂端电机 | 必须抗振 |
-| 翼型材料 | 3 | 轻质泡沫板或等效材料 | 记录弦长、展长和质量 |
-| M3 紧固件 | 若干 | 螺丝、螺母、垫片、止退胶 | 带桨测试前逐项检查 |
+| Center hub printed parts | 1 set | Holds bearings, servo, gears, and three arm joints | Use public files or functionally equivalent custom parts |
+| Hub cover / battery mount | 1 set | Secures battery and protects mechanism | Must prevent battery movement during spin |
+| Carbon-fiber tubes | 3 | Same length and similar mass | Record diameter, length, and mass |
+| Bearings | 6+ | Support rotating arm joints | At least two support points per arm recommended |
+| Servo gear and arm gears | 1 set | Match the center servo | Check backlash and tooth wear |
+| Motor mounts | 3 | Rigidly hold tip motors | Must resist vibration |
+| Airfoil material | 3 | Foam board, balsa, or lightweight printed sections | Record chord, span, pitch angle, and mass |
+| Fasteners | many | screws, nuts, washers, threadlocker | Inspect before every propeller-on test |
 
-## 2. Propulsion and Power
+---
 
-| 类别 | 数量 | 要求 | 备注 |
+## 🚀 2. Propulsion and Power
+
+| Item | Qty | Requirement | Notes |
 | --- | ---: | --- | --- |
-| 无刷电机 | 3 | 推力余量充足，三只一致 | 记录型号和 KV |
-| ESC | 3 | 电流余量充足，支持所需控制频率 | 记录固件和校准方式 |
-| 螺旋桨 | 多套 | 与电机和电池匹配 | 准备备用件 |
-| LiPo 电池 | 多块 | 满足电流需求 | 记录容量、S 数、C 数 |
-| BEC | 1 到 2 | 给飞控和伺服稳定供电 | 伺服电源建议独立评估 |
-| 电流/电压传感器 | 1 | 用于功耗测量 | 复现实验必须能测功率 |
+| Brushless motors | 3 | Matched thrust and KV | Record exact model |
+| ESCs | 3 | Current margin above expected peak | Record firmware and calibration method |
+| Propellers | multiple sets | Matched to motor and battery | Keep spares for testing |
+| LiPo batteries | multiple | Sufficient discharge current | Record cell count, capacity, C rating |
+| BEC | 1 to 2 | Stable supply for controller and servo | Servo supply should be checked separately |
+| Voltage/current sensor | 1 | Required for power comparison | Serious efficiency tests need power data |
 
-## 3. Control and Sensors
+---
 
-| 类别 | 数量 | 要求 | 备注 |
+## 🧠 3. Control and Sensors
+
+| Item | Qty | Requirement | Notes |
 | --- | ---: | --- | --- |
-| Teensy 4.x 或等效控制器 | 1 | 可运行 dRehmFlight 或自研代码 | 复现阶段推荐 |
-| IMU | 1 | 至少 6DOF | 高 yaw rate 范围要确认 |
-| 遥控接收机 | 1 | 支持急停和模式开关 | 测试前验证 failsafe |
-| 中心伺服 | 1 | 扭矩和速度满足变距机构 | PWM 范围必须限幅 |
-| 可选 lidar | 1 | 低高度测距 | 用于更稳定的高度/功耗实验 |
-| 可选 RPM/相位传感器 | 1 | 测量机体旋转相位 | 后续方向控制很有价值 |
+| Teensy 4.x or equivalent controller | 1 | Supports dRehmFlight or custom code | Recommended for baseline reproduction |
+| IMU | 1 | At least 6-DoF | Confirm gyro range for expected spin rate |
+| RC receiver | 1 | Supports mode switch and kill switch | Failsafe must be tested |
+| Center servo | 1 | Enough torque and speed for arm pitch | PWM range must be software-limited |
+| Optional lidar | 1 | Low-altitude ranging | Useful for height and power experiments |
+| Optional phase/RPM sensor | 1 | Measures spin phase or spin rate | Valuable for direction control research |
 
-## 4. Tools and Test Equipment
+---
 
-| 工具 | 用途 |
+## 🧪 4. Tools and Test Equipment
+
+| Tool | Use |
 | --- | --- |
-| 万用表 | 电源和接线检查 |
-| 功率计或电流探头 | 悬停功耗测量 |
-| 红外测温仪或热像仪 | 电机、ESC、伺服温升 |
-| 螺丝胶和扭矩记录 | 防止旋转件松动 |
-| 安全架或系留架 | 实验室带桨测试 |
-| 护目镜、防割手套、防火袋 | 基础安全装备 |
-| 摄像设备 | 记录测试环境和故障 |
+| Multimeter | power and wiring checks |
+| Power meter or current probe | hover power measurement |
+| IR thermometer or thermal camera | motor, ESC, servo, and BEC temperature |
+| Threadlocker and torque notes | reduce fastener loosening |
+| Safety stand or tether frame | propeller-on lab testing |
+| Safety glasses and LiPo fire bag | basic safety equipment |
+| Camera | test evidence and failure analysis |
 
-## 5. Open Items
+---
 
-- 确认第一台基准机的目标总重。
-- 确认电机、螺旋桨和电池组合。
-- 确认中心伺服扭矩是否足够。
-- 确认 IMU 陀螺量程是否覆盖预期 spinning rate。
-- 确认实验室是否已有安全架、功率计和 lidar。
+## ❓ 5. Open Decisions
+
+- 🎯 What is the target all-up weight for baseline-v1?
+- 🚀 Which motor, propeller, and battery combination will be used?
+- ⚙️ Is the center servo torque margin enough?
+- 🌀 Does the IMU gyro range cover the expected spinning rate?
+- 🧪 Does the lab already have a safety stand, power meter, and lidar?
+- 🧾 How will large videos and logs be stored after outdoor tests?

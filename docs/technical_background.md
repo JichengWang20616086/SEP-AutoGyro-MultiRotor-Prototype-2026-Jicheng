@@ -1,86 +1,128 @@
-# Technical Background
+# 🌀 Technical Background
 
-## 1. Spinning VTOL 的核心思想
+<p align="center">
+  <img src="../assets/system_overview.svg" alt="Spinning VTOL system overview" width="100%">
+</p>
 
-普通多旋翼主要依靠多个小直径螺旋桨直接产生向上的推力。Spinning VTOL 则让机体或带翼旋臂绕竖直轴高速旋转，使旋臂上的翼型也参与产生升力。直观上，它把原本“几只小螺旋桨在工作”的系统，变成“一个由机体组成的大直径旋转升力系统”。
+## 🧭 1. Core Idea
 
-Nicholas Rehm 的 Cyclone-Rotor 风格样机采用了高度改造的三旋翼布局：
+A conventional multirotor creates lift mainly through several small propellers. A **spinning VTOL** uses the rotating airframe itself as part of the lifting system.
 
-- 中心轮毂连接三根碳管旋臂。
-- 每根旋臂上固定泡沫板翼型。
-- 每根旋臂末端安装电机和螺旋桨，电机既提供推进，也驱动机体旋转。
-- 中心轮毂内用一个标准尺寸伺服机构同步改变三根旋臂的角度。
-- 进入 spinning mode 后，控制器需要按旋转相位调制电机推力。
+The public Cyclone-Rotor-style reference aircraft can be understood as a modified tricopter:
 
-## 2. 为什么可能更高效
-
-悬停时，飞行器需要持续把空气向下加速。理想动量理论里，诱导速度可以近似理解为：
-
-```text
-v_i ~= sqrt(T / (2 rho A))
-```
-
-其中 `T` 是总推力，`rho` 是空气密度，`A` 是有效作用面积。有效面积越大，达到同样推力所需的诱导速度越低，理论诱导功率也越低。
-
-Spinning VTOL 的诱人之处在于：它用较大的旋转半径和翼型升力扩大有效作用面积。但这不是“免费效率”。实际收益会被下面因素抵消：
-
-- 旋臂和翼型的型阻、诱导阻力和干扰阻力。
-- 臂端电机、导线、轮毂和电池造成的附加阻力。
-- 高速旋转导致的振动、结构载荷和传感器误差。
-- 模式切换、变距机构和控制调制造成的损耗。
-
-因此本项目必须用实验数据回答效率问题，而不是只引用公开视频中的结果。
-
-## 3. 控制问题
-
-Spinning VTOL 的控制难点来自一个基本事实：飞机的“前方”在不断旋转。控制器不能简单地把遥控器的 roll/pitch 命令固定分配给某一个电机，而要根据每个电机当前相位进行周期性调制。
-
-一个简化的思路是：
-
-```text
-motor_i = collective + roll_command * sin(phase_i) + pitch_command * cos(phase_i)
-```
-
-其中 `phase_i` 是第 `i` 个电机相对于某个参考方向的旋转相位。这个思路类似直升机的周期变距控制，但在本项目里通常通过电机推力调制和臂角/变距机构实现。
-
-需要重点研究的问题包括：
-
-- 如何可靠估计高速旋转时的 yaw rate 和相位。
-- 如何在普通三旋翼模式和 spinning mode 之间安全切换。
-- 高速旋转时传统姿态闭环是否应该降权或关闭。
-- 如何把遥控器的全局方向命令映射到旋转机体坐标。
-- 如何在电机失效或推力不足时保持可控降落。
-
-## 4. 与 Omnicopter 的关系
-
-参考仓库 SEP-OmniCopter-2026 是全驱动 6 自由度多旋翼研究项目，它关注的是通过倾斜推力轴构造完整的力和力矩分配矩阵：
-
-```text
-desired 6D wrench -> control allocation -> individual motor commands
-```
-
-本项目可以学习它的文档方式、实验路线和评价指标，但不要把两个平台混为一谈。Spinning VTOL 更接近：
-
-```text
-airframe geometry -> spin dynamics -> phase-aware thrust modulation -> mode transition
-```
-
-后续如果我们开发自研原型，可以把 Omnicopter 的控制分配思想引入 spinning VTOL，例如：
-
-- 在多个电机和多个伺服之间做约束优化分配。
-- 把能耗、转速、振动和执行器饱和加入分配目标。
-- 在单电机或单伺服退化时重新分配控制权。
-
-## 5. 当前建议的研究问题
-
-第一轮复现后，建议围绕以下问题建立自己的数据：
-
-| 研究问题 | 需要的数据 |
+| Component | Function |
 | --- | --- |
-| Spinning mode 是否比普通悬停更省电 | 同等重量、同等高度下的电压、电流、功率、转速 |
-| 旋转速度对升力和功耗的影响 | rpm/rev/s、油门、伺服角、升力或高度误差 |
-| 变距机构是否足够可靠 | 伺服角、响应时间、齿轮磨损、卡滞次数 |
-| 控制器能否稳定给出方向命令 | 水平漂移、相位误差、roll/pitch 命令响应 |
-| 是否存在容错优势 | 单电机限幅、单电机关闭仿真、可控降落质量 |
+| 🧊 Center hub | Holds the pitch mechanism, flight controller, battery, and rotating arm joints |
+| 🪶 Winged arms | Create additional lift when the aircraft spins |
+| 🚀 Tip motors | Produce thrust and drive whole-airframe rotation |
+| ⚙️ Pitch mechanism | Changes the arm/airfoil angle, often with a single center servo in the baseline |
+| 🧠 Controller | Modulates motor thrust based on spin phase and flight mode |
 
-这些问题会决定我们自己的第二代原型应采用单伺服同步变距、三伺服独立变距、中心反转模块，还是完全不同的结构。
+<p align="center">
+  <img src="../assets/cyclone_geometry.svg" alt="Cyclone-Rotor baseline geometry" width="100%">
+</p>
+
+---
+
+## ⚡ 2. Why It Might Be Efficient
+
+Hover power is strongly related to the effective area of air that the aircraft can accelerate downward. A larger effective disk area can reduce induced velocity for the same lift.
+
+Simplified intuition:
+
+```text
+larger effective disk area
+        ↓
+lower induced velocity
+        ↓
+potentially lower hover power
+```
+
+The spinning VTOL concept is attractive because the rotating winged arms behave more like a large lifting disk than three isolated propellers.
+
+But efficiency is not guaranteed. Real prototypes lose energy through:
+
+- 🪶 airfoil drag and arm drag;
+- 🧱 hub, wiring, battery, and motor-body drag;
+- 📳 vibration and structural flex;
+- ⚙️ pitch mechanism friction;
+- 🧠 control losses during spin-up, mode transition, and thrust modulation.
+
+That is why our project must measure power, spin rate, height, and vibration instead of assuming the public demo results will transfer to our build.
+
+<p align="center">
+  <img src="../assets/data_dashboard.svg" alt="Experiment data dashboard" width="100%">
+</p>
+
+---
+
+## 🧠 3. Control Challenge
+
+The hard part is simple to state: **the aircraft's body frame is continuously rotating**.
+
+If a pilot commands "move forward", the controller cannot always increase the same motor. It must know the current spin phase and apply a cyclic modulation pattern.
+
+Simplified mixing idea:
+
+```text
+motor_i = collective
+        + roll_command  * sin(phase_i)
+        + pitch_command * cos(phase_i)
+```
+
+Where `phase_i` is the angular position of motor `i` relative to a reference direction.
+
+Key control questions:
+
+| Question | Why it matters |
+| --- | --- |
+| 🧭 How do we estimate spin phase? | Direction commands depend on it |
+| 📈 How fast should the aircraft spin? | Lift, power, vibration, and safety all change with spin rate |
+| ⚙️ How should pitch angle be scheduled? | Arm pitch affects lift and drag |
+| 🔁 How do we switch modes? | Normal tricopter mode and spinning mode have different dynamics |
+| 🛑 What is the emergency behavior? | A whole rotating airframe must shut down predictably |
+
+<p align="center">
+  <img src="../assets/control_stack.svg" alt="Control stack" width="100%">
+</p>
+
+---
+
+## 🔍 4. Difference From Omnicopter
+
+This repository borrows the visual and documentation style of the Omnicopter reference project, but the vehicle is different.
+
+<p align="center">
+  <img src="../assets/spinning_vs_omni.svg" alt="Spinning VTOL versus Omnicopter" width="100%">
+</p>
+
+| Topic | Omnicopter | Spinning VTOL |
+| --- | --- | --- |
+| Main objective | Fully actuated 6-DoF force/torque control | Efficient spinning-wing VTOL and mode transition |
+| Main model | Allocation matrix from desired wrench to rotor thrusts | Spin dynamics, phase-aware thrust, pitch schedule |
+| Main actuator logic | Multiple tilted thrust axes | Whole-airframe rotation plus tip propulsion |
+| First student goal | Build and tune a 6-DoF platform | Reproduce a public spinning tricopter baseline |
+
+Useful Omnicopter ideas we can still borrow:
+
+- 📊 clear evaluation metrics;
+- 🧪 staged experiment design;
+- 🧠 model-based thinking;
+- 🛡️ robust and fault-aware control;
+- 🧾 disciplined documentation.
+
+---
+
+## 🎯 5. Research Questions for Our Baseline
+
+The reproduction aircraft should answer real engineering questions.
+
+| Research question | Required evidence |
+| --- | --- |
+| ⚡ Is spinning mode more efficient than normal hover for our build? | Power, thrust/height, aircraft mass, spin rate |
+| 🌀 What spin rate is useful and safe? | rpm/rev/s, vibration, current, temperature |
+| ⚙️ Is a single center servo enough? | pitch response, binding, servo temperature, mechanical wear |
+| 🧭 Can direction control work while spinning? | command response, drift, phase estimate |
+| 🛡️ Does the geometry provide fault-tolerance potential? | simulated motor limiting, recovery behavior, safe landing evidence |
+
+The answers should directly drive our second-generation prototype design.

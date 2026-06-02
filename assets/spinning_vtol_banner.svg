@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 430" role="img" aria-labelledby="title desc">
+  <title id="title">Spinning VTOL Prototype banner</title>
+  <desc id="desc">A technical banner showing a spinning VTOL drone with winged arms, tip motors, and research labels.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07111f"/>
+      <stop offset="0.42" stop-color="#102746"/>
+      <stop offset="1" stop-color="#231044"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4ee8ff"/>
+      <stop offset="1" stop-color="#36cfc9"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd166"/>
+      <stop offset="1" stop-color="#ff8a4c"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1400" height="430" fill="url(#bg)"/>
+  <path d="M0 360 C220 260 330 430 560 320 C760 224 900 272 1060 180 C1200 96 1300 126 1400 72 L1400 430 L0 430 Z" fill="#0b1e35" opacity="0.85"/>
+  <path d="M0 92 C190 140 330 24 530 84 C756 152 830 38 1048 70 C1218 96 1290 28 1400 46" fill="none" stroke="#36cfc9" stroke-width="3" opacity="0.35"/>
+  <path d="M28 334 C190 260 300 382 502 304 C712 222 826 322 1024 228 C1196 148 1302 198 1372 138" fill="none" stroke="#ffcf5c" stroke-width="2" opacity="0.38"/>
+
+  <g transform="translate(885 214)" filter="url(#glow)">
+    <circle r="116" fill="none" stroke="#36cfc9" stroke-width="2" opacity="0.45" stroke-dasharray="7 10"/>
+    <circle r="178" fill="none" stroke="#8a63d2" stroke-width="2" opacity="0.36" stroke-dasharray="12 16"/>
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 0 L0 -132" stroke="#e8f7ff" stroke-width="12"/>
+      <path d="M0 0 L114 66" stroke="#e8f7ff" stroke-width="12"/>
+      <path d="M0 0 L-114 66" stroke="#e8f7ff" stroke-width="12"/>
+      <path d="M-26 -106 C-60 -122 -78 -150 -62 -172 C-22 -162 0 -140 10 -112 Z" fill="url(#cyan)" stroke="#dffaff" stroke-width="3"/>
+      <path d="M100 34 C134 18 170 22 180 48 C148 74 118 72 92 56 Z" fill="url(#cyan)" stroke="#dffaff" stroke-width="3"/>
+      <path d="M-100 34 C-134 18 -170 22 -180 48 C-148 74 -118 72 -92 56 Z" fill="url(#cyan)" stroke="#dffaff" stroke-width="3"/>
+      <circle r="34" fill="#14213d" stroke="#ffffff" stroke-width="5"/>
+      <circle r="14" fill="#ffcf5c"/>
+      <g fill="#ff8a4c" stroke="#fff4d7" stroke-width="3">
+        <circle cx="0" cy="-132" r="20"/>
+        <circle cx="114" cy="66" r="20"/>
+        <circle cx="-114" cy="66" r="20"/>
+      </g>
+    </g>
+    <path d="M-42 -194 C22 -226 102 -206 144 -156" fill="none" stroke="#ffcf5c" stroke-width="8" stroke-linecap="round"/>
+    <path d="M152 -146 L136 -150 L146 -164" fill="none" stroke="#ffcf5c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <g transform="translate(88 92)">
+    <text x="0" y="0" fill="#e8f7ff" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="800">Spinning VTOL Prototype</text>
+    <text x="0" y="48" fill="#b8d8f8" font-family="Segoe UI, Arial, sans-serif" font-size="24">Reproduce the public baseline, test it safely, then design our own aircraft.</text>
+    <g transform="translate(0 92)" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">
+      <rect x="0" y="0" width="178" height="42" rx="21" fill="#36cfc9" opacity="0.22" stroke="#36cfc9"/>
+      <text x="22" y="27" fill="#dffaff">Baseline first</text>
+      <rect x="196" y="0" width="160" height="42" rx="21" fill="#ffcf5c" opacity="0.22" stroke="#ffcf5c"/>
+      <text x="218" y="27" fill="#fff4d7">Lab tested</text>
+      <rect x="374" y="0" width="180" height="42" rx="21" fill="#8a63d2" opacity="0.25" stroke="#bca5ff"/>
+      <text x="396" y="27" fill="#efe8ff">Data driven</text>
+    </g>
+    <g transform="translate(0 176)" fill="#c9e7ff" font-family="Segoe UI, Arial, sans-serif" font-size="18">
+      <text x="0" y="0">🧱 Reproduction</text>
+      <text x="0" y="34">🧪 Lab debugging</text>
+      <text x="0" y="68">🌤️ Outdoor testing</text>
+      <text x="0" y="102">🚀 Next-generation prototype</text>
+    </g>
+  </g>
+</svg>

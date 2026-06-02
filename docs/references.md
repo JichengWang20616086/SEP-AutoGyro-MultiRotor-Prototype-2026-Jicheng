@@ -1,54 +1,125 @@
-# References
+# 🔗 References
 
-本页整理第一阶段复现和第二阶段自研需要阅读的资料。阅读时请区分“结构可复现资料”“控制器参考”“新闻/科普报道”和“本项目自己的实验数据”。
+This page collects the sources for baseline reproduction and future prototype design. Students should separate **build references**, **controller references**, **media demonstrations**, and **our own data**.
 
-## 1. Project Documentation Reference
+---
+
+## 🧭 1. Project Documentation Style Reference
 
 - [ControlSystemLab-UNNC-UG/SEP-OmniCopter-2026](https://github.com/ControlSystemLab-UNNC-UG/SEP-OmniCopter-2026)
 
-本项目参考该仓库的文档组织方式：项目入口、设计逻辑、实验路线、安全规则、评价指标和参考资料集中管理。但技术目标不同，SEP-OmniCopter-2026 是全驱动 Omnicopter，本项目是 spinning VTOL 原型机。
+This repository inspired our documentation style: visual README, project roadmap, safety rules, evaluation metrics, and structured research deliverables.
 
-## 2. Main Spinning VTOL References
+Important distinction:
+
+| Reference project | Our project |
+| --- | --- |
+| Omnicopter | Spinning VTOL |
+| Fully actuated 6-DoF control | Whole-airframe rotation and spinning-wing lift |
+| Allocation matrix focus | Phase-aware mixing and mode transition focus |
+
+<p align="center">
+  <img src="../assets/spinning_vs_omni.svg" alt="Spinning VTOL versus Omnicopter" width="100%">
+</p>
+
+---
+
+## 🌀 2. Main Spinning VTOL References
 
 - [The "Cyclone-Rotor" UFO Drone](https://hackaday.io/project/186410-the-cyclone-rotor-ufo-drone)
 - [Turn Drone Into A Large Propeller To Increase Hover Efficiency](https://hackaday.com/2022/07/24/turn-drone-into-a-large-propeller-to-increase-hover-efficiency/)
 - [Clever Control Loop Makes This Spinning Drone Fault-Tolerant](https://hackaday.com/2022/11/09/clever-control-loop-makes-this-spinning-drone-fault-tolerant/)
 - [Maxi-efficient spinning drone concept from DroneDJ](https://dronedj.com/2022/11/10/maxi-efficient-spinning-drone-concept-from-dronedjs-favorite-mad-scientist/)
 
-这些资料说明了基准机的主要结构：三根带翼旋臂、中心同步变距伺服、臂端电机、spinning mode、相位相关推力调制，以及功耗和容错潜力。
+Key ideas to extract:
 
-## 3. Videos Provided by the Project Brief
-
-- [Video 1: 7JH1_ZKV7t4](https://www.youtube.com/watch?v=7JH1_ZKV7t4)
-- [Video 2: I3D559DNa04](https://www.youtube.com/watch?v=I3D559DNa04)
-- [Video 3: Lg53qtmgPnY](https://www.youtube.com/watch?v=Lg53qtmgPnY)
-
-建议学生观看时按下面问题做笔记：
-
-| 问题 | 记录内容 |
+| Topic | Notes to capture |
 | --- | --- |
-| 结构 | 有几根臂，翼型如何固定，电机和电池如何布置 |
-| 模式 | 普通三旋翼、前飞、spinning mode 如何切换 |
-| 控制 | 控制器如何定义“前方”，如何按相位调制推力 |
-| 数据 | 作者如何测量高度、功率、转速和效率 |
-| 安全 | 哪些测试是在系留、低高度或隔离区域完成 |
-| 局限 | 哪些能力还没有完全解决，例如水平位置控制、载荷和视觉 |
+| 🧱 Airframe | hub, arms, airfoils, motor placement, battery placement |
+| ⚙️ Pitch mechanism | servo type, linkage, range, mechanical limits |
+| 🧠 Control | spin phase, thrust modulation, mode switching |
+| ⚡ Efficiency | how power was measured and compared |
+| 🛡️ Fault tolerance | which failures are demonstrated and which are only claimed |
+| 🧪 Testing | bench setup, tethering, outdoor conditions, safety distance |
 
-## 4. Flight Controller Reference
+---
+
+## 🎬 3. Videos Provided by the Project Brief
+
+<table>
+<tr>
+<td width="33%" align="center">
+  <a href="https://www.youtube.com/watch?v=7JH1_ZKV7t4">
+    <img src="https://img.youtube.com/vi/7JH1_ZKV7t4/hqdefault.jpg" alt="Reference video 1" width="100%">
+  </a>
+  <br>
+  <b>Reference Video 1</b>
+</td>
+<td width="33%" align="center">
+  <a href="https://www.youtube.com/watch?v=I3D559DNa04">
+    <img src="https://img.youtube.com/vi/I3D559DNa04/hqdefault.jpg" alt="Reference video 2" width="100%">
+  </a>
+  <br>
+  <b>Reference Video 2</b>
+</td>
+<td width="33%" align="center">
+  <a href="https://www.youtube.com/watch?v=Lg53qtmgPnY">
+    <img src="https://img.youtube.com/vi/Lg53qtmgPnY/hqdefault.jpg" alt="Reference video 3" width="100%">
+  </a>
+  <br>
+  <b>Reference Video 3</b>
+</td>
+</tr>
+</table>
+
+Suggested viewing checklist:
+
+- 🧱 What is the mechanical layout?
+- 🔋 Where are the battery and electronics placed?
+- ⚙️ How is arm pitch changed?
+- 🌀 How does the aircraft enter and exit spinning mode?
+- 🧭 How does it respond to direction commands?
+- 📊 What data is shown, and what data is missing?
+- 🛑 What safety precautions are visible?
+
+---
+
+## 🧠 4. Flight Controller Reference
 
 - [nickrehm/dRehmFlight](https://github.com/nickrehm/dRehmFlight)
 
-dRehmFlight 是基于 Teensy/Arduino 的开源 VTOL 控制器参考，适合快速原型和教学。复现阶段建议优先阅读它的文档和混控代码。后续如迁移到 PX4 或 ArduPilot，需要单独记录迁移原因、控制分配变化和安全测试结果。
+dRehmFlight is useful for teaching and rapid VTOL prototyping because students can inspect and modify the mixing logic more directly than in larger autopilot stacks.
 
-## 5. Commercial and IP Awareness
+Possible use in our project:
+
+| Use | Why |
+| --- | --- |
+| 🧪 baseline reproduction | match the public prototype workflow |
+| 🧠 custom mixer | implement phase-aware thrust modulation |
+| 🧾 logging | record variables needed for test analysis |
+| 🔁 later migration reference | compare with PX4 or ArduPilot if needed |
+
+---
+
+## 🏭 5. Commercial and IP Awareness
 
 - [Angel Aerial Systems Trio overview](https://insideunmannedsystems.com/angel-aerial-systems-unveils-innovative-trio-airframe-at-exponential-24/)
 
-公开资料、开源代码和开源硬件许可并不自动等于商业自由实施。若项目进入论文、比赛、专利或商业化阶段，需要由导师和学校按具体用途检查许可证、作者署名、专利和出口管制等问题。本仓库目前只把这些资料作为教学复现和研究参考。
+Public videos and open-source repositories are useful for education and research. They do not automatically guarantee commercial freedom to operate.
 
-## 6. How to Cite Internal Results
+If the project moves toward competition, publication, patent filing, or commercialization, the team should check:
 
-后续实验数据请按下面格式引用：
+- license terms;
+- attribution requirements;
+- patent status;
+- university policy;
+- export-control or aviation restrictions.
+
+---
+
+## 🧾 6. How to Cite Our Internal Results
+
+Use this format for future experiment evidence:
 
 ```text
 Experiment ID: OUT-2026-XX-XX-01

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Spinning VTOL control stack</title>
+  <desc id="desc">Control stack from pilot command and sensors to phase-aware mixer, motors, servo, and logs.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#06121f"/>
+      <stop offset="1" stop-color="#24133f"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L9,3 L0,6 Z" fill="#b8d8f8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" rx="16" fill="url(#bg)"/>
+  <text x="44" y="58" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="800">Prototype control stack</text>
+  <text x="44" y="88" fill="#b8d8f8" font-family="Segoe UI, Arial, sans-serif" font-size="17">A student-friendly firmware path for custom spinning-mode experiments.</text>
+
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">
+    <rect x="58" y="164" width="182" height="74" rx="14" fill="#36cfc9" opacity="0.22" stroke="#36cfc9"/>
+    <text x="149" y="194" fill="#ffffff">Pilot inputs</text>
+    <text x="149" y="220" fill="#b8d8f8" font-size="13">Throttle · mode · direction</text>
+
+    <rect x="58" y="304" width="182" height="74" rx="14" fill="#4ee8ff" opacity="0.18" stroke="#4ee8ff"/>
+    <text x="149" y="334" fill="#ffffff">Sensors</text>
+    <text x="149" y="360" fill="#b8d8f8" font-size="13">IMU · voltage · lidar</text>
+
+    <rect x="326" y="232" width="214" height="92" rx="16" fill="#ffcf5c" opacity="0.20" stroke="#ffcf5c"/>
+    <text x="433" y="268" fill="#ffffff">State estimator</text>
+    <text x="433" y="294" fill="#b8d8f8" font-size="13">Spin rate · phase · height</text>
+
+    <rect x="610" y="132" width="238" height="92" rx="16" fill="#8a63d2" opacity="0.24" stroke="#bca5ff"/>
+    <text x="729" y="168" fill="#ffffff">Phase-aware mixer</text>
+    <text x="729" y="194" fill="#b8d8f8" font-size="13">Collective + cyclic modulation</text>
+
+    <rect x="610" y="278" width="238" height="92" rx="16" fill="#ff8a4c" opacity="0.22" stroke="#ff8a4c"/>
+    <text x="729" y="314" fill="#ffffff">Safety limiter</text>
+    <text x="729" y="340" fill="#b8d8f8" font-size="13">Servo · current · spin rate</text>
+
+    <rect x="610" y="414" width="238" height="50" rx="14" fill="#36cfc9" opacity="0.20" stroke="#36cfc9"/>
+    <text x="729" y="446" fill="#ffffff">Logs and test evidence</text>
+  </g>
+
+  <g stroke="#b8d8f8" stroke-width="3" fill="none" marker-end="url(#arrow)">
+    <path d="M240 201 C284 208 298 248 326 264"/>
+    <path d="M240 341 C286 334 298 308 326 294"/>
+    <path d="M540 266 C578 244 584 198 610 178"/>
+    <path d="M540 302 C578 316 584 322 610 324"/>
+    <path d="M729 224 V278"/>
+    <path d="M729 370 V414"/>
+  </g>
+
+  <g transform="translate(128 462)" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#b8d8f8">
+    <text>Recommended baseline: dRehmFlight / Teensy-style rapid prototyping before migrating to heavier autopilot stacks.</text>
+  </g>
+</svg>

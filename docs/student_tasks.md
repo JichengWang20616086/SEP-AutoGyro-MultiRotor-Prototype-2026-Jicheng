@@ -1,60 +1,72 @@
-# Student Tasks and Milestones
+# 👥 Student Tasks and Milestones
 
-## 1. Team Roles
+<p align="center">
+  <img src="../assets/reproduction_roadmap.svg" alt="Reproduction roadmap" width="100%">
+</p>
 
-建议至少设置以下角色。一个学生可以兼任多个角色，但每个测试日必须明确负责人。
+## 🧩 1. Team Roles
 
-| 角色 | 主要职责 |
+One student may hold more than one role, but every test day must have named responsibility.
+
+| Role | Main responsibility |
 | --- | --- |
-| Project lead | 组织周会、维护任务板、确保文档同步 |
-| Mechanical lead | CAD、打印件、装配、质量和重心、结构检查 |
-| Electronics lead | 电源、ESC、伺服、飞控、接线图和电气安全 |
-| Firmware lead | dRehmFlight 或其他飞控修改、混控、日志、限幅 |
-| Test lead | 实验计划、风险评估、现场流程和中止条件 |
-| Data lead | 日志解析、图表、效率对比、测试报告 |
+| 🧭 Project lead | Weekly coordination, task tracking, documentation hygiene |
+| 🧱 Mechanical lead | CAD, printed parts, assembly, mass, center of gravity, structural checks |
+| 🔌 Electronics lead | Power system, ESCs, servo wiring, receiver, diagrams, electrical safety |
+| 🧠 Firmware lead | dRehmFlight or controller edits, custom mixing, logging, limits |
+| 🧪 Test lead | Test plan, site preparation, risk review, abort conditions |
+| 📊 Data lead | Log parsing, plots, efficiency comparison, test reports |
 
-## 2. Suggested 12-Week Plan
+---
 
-| 周次 | 目标 | 交付物 |
+## 📅 2. Suggested 12-Week Plan
+
+| Week | Goal | Deliverable |
 | --- | --- | --- |
-| 1 | 阅读资料并完成系统理解 | 2 页技术摘要、风险清单 |
-| 2 | 完成 BOM、结构选择和固件路线选择 | BOM v1、系统框图、采购清单 |
-| 3 | 打印/加工中心轮毂和传动件 | 打印参数、零件照片、尺寸检查 |
-| 4 | 机械装配和静态平衡 | 装配记录、质量和重心表 |
-| 5 | 电气接线和无桨上电 | 接线图、无桨测试记录 |
-| 6 | 固件混控和日志系统 | 固件修改说明、参数文件 |
-| 7 | 带桨固定测试 | 固定测试视频、温升和电流记录 |
-| 8 | 系留普通模式悬停 | 飞行日志、问题清单 |
-| 9 | 系留 spinning mode 初测 | 转速、功耗、高度图表 |
-| 10 | 室外普通模式和低转速 spinning mode | 外场测试报告 |
-| 11 | 数据分析和复现总结 | 效率对比、故障分析 |
-| 12 | 自研原型方案评审 | 第二代设计提案和预算 |
+| 1 | Understand references and safety risks | 2-page technical summary and risk list |
+| 2 | Choose baseline architecture and parts | BOM v1, system diagram, purchasing list |
+| 3 | Build hub and mechanism parts | print settings, part photos, dimension checks |
+| 4 | Assemble mechanics and balance arms | assembly log, mass table, CG estimate |
+| 5 | Wire electronics and run prop-off power tests | wiring diagram and prop-off test record |
+| 6 | Implement mixer and logging | firmware notes and parameter file |
+| 7 | Run captive propeller-on tests | video, current, vibration, thermal notes |
+| 8 | Tethered normal-mode hover | logs and issue list |
+| 9 | Tethered spinning-mode tests | spin rate, power, height plots |
+| 10 | Outdoor normal and low-spin tests | outdoor test report |
+| 11 | Analyze reproduction results | efficiency comparison and failure analysis |
+| 12 | Propose our own prototype | design review slides, budget, validation plan |
 
-## 3. Weekly Meeting Template
+---
 
-每周会议建议只回答五个问题：
+## 🗓️ 3. Weekly Meeting Template
 
-1. 上周计划中哪些完成了，哪些没有完成。
-2. 本周最大的技术风险是什么。
-3. 本周是否需要采购、加工或导师决策。
-4. 仓库中哪些文档、照片、日志需要补齐。
-5. 下次实验的 go/no-go 条件是什么。
+Every weekly meeting should answer:
 
-## 4. Required Student Outputs
+1. ✅ What did we finish last week?
+2. ⚠️ What is the biggest technical or safety risk this week?
+3. 🛒 Do we need purchasing, manufacturing, or supervisor decisions?
+4. 🧾 Which repo files, photos, logs, or diagrams need updates?
+5. 🧪 What is the next test and what are its go/no-go rules?
 
-每个学生至少应贡献下面一种可审阅成果：
+---
 
-- 一份可复现的机械装配说明。
-- 一份清晰的电气接线图。
-- 一段已解释的固件修改或混控代码。
-- 一次完整的测试记录和数据图表。
-- 一份设计评审材料。
-- 一份安全风险或故障分析报告。
+## 📦 4. Required Student Outputs
 
-## 5. Documentation Rules
+Each student should contribute at least one reviewable engineering artifact:
 
-- 所有参数、零件型号、固件版本和测试结论必须写入仓库。
-- 照片和视频要能对应到具体测试编号。
-- 任何“感觉更稳定”“看起来更省电”的判断都必须配数据。
-- 发生 crash、过流、丢控、结构松动时，不要只修机器，要先写故障记录。
-- 自研原型设计必须明确继承了基准机的哪些数据，改变了哪些假设。
+- 📐 reproducible mechanical assembly guide;
+- 🔌 wiring diagram and power budget;
+- 🧠 explained firmware change or mixer code;
+- 🧪 complete test record with logs and plots;
+- 📊 efficiency or failure-mode analysis;
+- 🚀 next-prototype design review section.
+
+---
+
+## 🧾 5. Documentation Rules
+
+- Write part numbers, firmware versions, parameter values, and test conclusions into the repository.
+- Link photos and videos to specific experiment IDs.
+- Replace "it feels more stable" with data.
+- Record crashes, overcurrent, control loss, loose parts, and aborted tests before repairing the aircraft.
+- Make the second-generation prototype proposal traceable to baseline evidence.

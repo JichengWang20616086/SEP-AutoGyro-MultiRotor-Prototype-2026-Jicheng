@@ -1,59 +1,259 @@
-# Spinning VTOL Prototype
+<p align="center">
+  <img src="assets/spinning_vtol_banner.svg" alt="Spinning VTOL Prototype banner" width="100%">
+</p>
 
-本仓库用于组织 spinning VTOL 无人机原型机项目的文档、复现记录、实验数据和后续自研设计。当前项目还没有实体原型，因此第一阶段的目标不是立即发明新机型，而是让学生基于公开参考设计复现一台可调试的基准机，完成实验室调试和室外测试，再基于数据开发我们自己的新原型机。
+<h1 align="center">🌀 Spinning VTOL Prototype</h1>
 
-## Start Here
+<p align="center">
+  <b>Baseline Reproduction · Lab Debugging · Outdoor Testing · Next-Gen Prototype Design</b><br>
+  A student research platform for efficient spinning-wing VTOL aircraft.
+</p>
 
-建议按下面顺序阅读：
+<p align="center">
+  <img src="https://img.shields.io/badge/platform-Spinning%20VTOL-00B8D9?style=for-the-badge" alt="platform">
+  <img src="https://img.shields.io/badge/status-No%20Prototype%20Yet-FFB000?style=for-the-badge" alt="status">
+  <img src="https://img.shields.io/badge/phase-Reproduce%20First-36CFC9?style=for-the-badge" alt="phase">
+  <img src="https://img.shields.io/badge/focus-Efficiency%20%7C%20Control%20%7C%20Safety-8A63D2?style=for-the-badge" alt="focus">
+</p>
 
-1. [技术背景](docs/technical_background.md)：理解 spinning VTOL 和普通多旋翼、Omnicopter 的区别。
-2. [复现路线](docs/reproduction_plan.md)：从材料、结构、固件到第一次试飞的执行步骤。
-3. [实验计划](docs/experiment_plan.md)：实验室调试、系留测试、室外测试和数据记录要求。
-4. [学生任务](docs/student_tasks.md)：团队分工、里程碑和交付物。
-5. [安全清单](hardware/safety_checklist.md)：所有测试前必须完成的检查。
+<p align="center">
+  <a href="#-start-here">Start Here</a> ·
+  <a href="#-project-at-a-glance">At a Glance</a> ·
+  <a href="#-media-gallery">Media</a> ·
+  <a href="#-what-are-we-building">Concept</a> ·
+  <a href="#-development-roadmap">Roadmap</a> ·
+  <a href="#-deliverables">Deliverables</a> ·
+  <a href="#-references">References</a>
+</p>
 
-## Project Status
+---
 
-| 项目项 | 当前状态 |
+## 🧭 Start Here
+
+This repository documents our plan to build a **spinning VTOL drone prototype**.
+
+We do **not** have our own prototype yet. The first mission is for students to reproduce a known public design, complete safe lab debugging and outdoor tests, then use the evidence to design our own new aircraft.
+
+Recommended reading order:
+
+| Step | Document | Why it matters |
+| --- | --- | --- |
+| 1 | [Technical Background](docs/technical_background.md) | Understand spinning VTOL, Cyclone-Rotor logic, and control challenges |
+| 2 | [Reproduction Plan](docs/reproduction_plan.md) | Follow a practical path from parts to first baseline aircraft |
+| 3 | [Experiment Plan](docs/experiment_plan.md) | Run bench, tethered, and outdoor tests safely |
+| 4 | [Student Tasks](docs/student_tasks.md) | Split work into roles, milestones, and deliverables |
+| 5 | [Safety Checklist](hardware/safety_checklist.md) | Use before every powered test |
+
+---
+
+## ✨ Project at a Glance
+
+| Item | Description |
 | --- | --- |
-| 目标平台 | Spinning VTOL / Cyclone-Rotor 风格三旋翼原型 |
-| 硬件状态 | 尚无本项目原型 |
-| 第一阶段目标 | 参考 Nicholas Rehm 的 spinning tricopter 公开设计，复现一台基准实验机 |
-| 第二阶段目标 | 完成实验室调试和室外测试，形成可重复的数据集 |
-| 第三阶段目标 | 基于复现经验和测试数据，设计本实验室自研的新原型机 |
-| 文档参考 | 参考 SEP-OmniCopter-2026 的仓库组织方式，但本项目技术目标不同 |
+| 🛩️ Vehicle type | Spinning VTOL / Cyclone-Rotor-style tricopter prototype |
+| 🎯 Near-term goal | Reproduce a public spinning tricopter baseline before inventing our own aircraft |
+| 🧱 Current hardware status | No project prototype yet |
+| 🧠 Core research problem | Use whole-airframe rotation, winged arms, phase-aware thrust modulation, and pitch control for efficient VTOL |
+| 🧪 Validation path | Documentation → reproduction → bench tests → tethered tests → outdoor tests → redesign |
+| 🧾 Main student outcome | A tested baseline aircraft plus a data-driven next-generation prototype proposal |
 
-## What We Are Building
+<p align="center">
+  <img src="assets/reproduction_roadmap.svg" alt="Reproduction to research roadmap" width="100%">
+</p>
 
-本项目关注的是一种会主动绕竖直轴旋转的 VTOL 平台。它通常由中心轮毂、三根或多根带翼型的旋转臂、臂端电机和变距机构组成。机体进入 spinning mode 后，旋转臂和翼型共同形成类似“大直径变距螺旋桨”的升力系统。
+---
 
-这和 Omnicopter 不完全相同：
+## 🎬 Media Gallery
 
-| 对比项 | Omnicopter | Spinning VTOL |
+These references define the first learning target. Students should watch them while taking engineering notes, not just as demos.
+
+<table>
+<tr>
+<td width="33%" align="center">
+  <a href="https://www.youtube.com/watch?v=7JH1_ZKV7t4">
+    <img src="https://img.youtube.com/vi/7JH1_ZKV7t4/hqdefault.jpg" alt="Spinning VTOL reference video 1" width="100%">
+  </a>
+  <br>
+  <b>Reference Video 1</b>
+  <br>
+  <sub>Baseline spinning VTOL concept and flight behavior.</sub>
+</td>
+<td width="33%" align="center">
+  <a href="https://www.youtube.com/watch?v=I3D559DNa04">
+    <img src="https://img.youtube.com/vi/I3D559DNa04/hqdefault.jpg" alt="Spinning VTOL reference video 2" width="100%">
+  </a>
+  <br>
+  <b>Reference Video 2</b>
+  <br>
+  <sub>Useful for observing mode transition and control behavior.</sub>
+</td>
+<td width="33%" align="center">
+  <a href="https://www.youtube.com/watch?v=Lg53qtmgPnY">
+    <img src="https://img.youtube.com/vi/Lg53qtmgPnY/hqdefault.jpg" alt="Spinning VTOL reference video 3" width="100%">
+  </a>
+  <br>
+  <b>Reference Video 3</b>
+  <br>
+  <sub>Useful for understanding test setup and aircraft response.</sub>
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td width="50%" align="center">
+  <a href="https://hackaday.io/project/186410-the-cyclone-rotor-ufo-drone">
+    <img src="assets/cyclone_geometry.svg" alt="Cyclone-Rotor geometry concept" width="100%">
+  </a>
+  <br>
+  <b>Cyclone-Rotor baseline geometry</b>
+  <br>
+  <sub>Three winged rotating arms, tip motors, and a center pitch mechanism.</sub>
+</td>
+<td width="50%" align="center">
+  <a href="https://github.com/nickrehm/dRehmFlight">
+    <img src="assets/control_stack.svg" alt="Spinning VTOL control stack" width="100%">
+  </a>
+  <br>
+  <b>Prototype control stack</b>
+  <br>
+  <sub>Useful path for student firmware experiments and custom mixing.</sub>
+</td>
+</tr>
+</table>
+
+---
+
+## 🌀 What Are We Building?
+
+A conventional multirotor creates lift mainly through several small propellers. A spinning VTOL uses the entire rotating airframe as part of the lifting system. In the public Cyclone-Rotor-style reference, the aircraft is a heavily modified tricopter:
+
+- 🧩 three carbon-fiber arms rotate around the center hub;
+- 🪶 lightweight airfoils are mounted on the arms;
+- ⚙️ a center servo changes the arm pitch angle;
+- 🚀 tip motors drive the rotation and provide thrust;
+- 🧭 the controller modulates motor output based on rotation phase.
+
+<p align="center">
+  <img src="assets/system_overview.svg" alt="Spinning VTOL system overview" width="100%">
+</p>
+
+The idea is attractive because a large effective rotor disk can reduce hover power. But it also introduces difficult engineering problems: structural loads, vibration, high yaw rate sensing, phase estimation, mode switching, and safe emergency shutdown.
+
+---
+
+## 🔍 Spinning VTOL vs. Omnicopter
+
+This repository is inspired by the documentation style of [SEP-OmniCopter-2026](https://github.com/ControlSystemLab-UNNC-UG/SEP-OmniCopter-2026), but our aircraft is different.
+
+| Capability | Omnicopter | Spinning VTOL |
 | --- | --- | --- |
-| 主要目标 | 全驱动 6 自由度力和力矩控制 | 更高效悬停、多模式 VTOL、容错和新型控制 |
-| 结构逻辑 | 多个倾斜推力轴组成 6D wrench 分配矩阵 | 机体整体旋转，带翼臂产生附加升力 |
-| 控制重点 | 6D 控制分配、约束优化、容错重分配 | 旋转相位、周期性推力调制、变距、模式切换 |
-| 第一阶段可行路线 | 复现完整 6D 多旋翼较复杂 | 先复现公开 Cyclone-Rotor / spinning tricopter 基准机 |
+| Main goal | Fully actuated 6-DoF force and torque control | Efficient hover, spinning-wing lift, mode transition, fault tolerance |
+| Geometry logic | Tilted rotors form a 6D wrench allocation matrix | Whole airframe rotates like a large propeller-like lifting system |
+| Control focus | Constrained allocation, robust 6-DoF tracking, fault reallocation | Phase-aware thrust modulation, pitch control, spin-rate management |
+| First student task | Build a multi-rotor 6-DoF platform | Reproduce a known spinning tricopter baseline |
+| Research value | Aerial manipulation and fully actuated flight | Efficiency, unconventional VTOL control, and resilient airframe behavior |
 
-## Development Strategy
+<p align="center">
+  <img src="assets/spinning_vs_omni.svg" alt="Spinning VTOL and Omnicopter comparison" width="100%">
+</p>
 
-项目按“先复现、再测量、后创新”的顺序推进：
+---
 
-| 阶段 | 目标 | 通过标准 |
+## 🧱 Development Roadmap
+
+We will follow a conservative research path: **reproduce first, measure carefully, redesign with evidence**.
+
+<p align="center">
+  <img src="assets/prototype_evolution.svg" alt="Baseline reproduction to original prototype evolution" width="100%">
+</p>
+
+| Phase | Goal | Exit criteria |
 | --- | --- | --- |
-| Phase 0 文档和安全准备 | 建立文档、BOM、风险评估和实验审批 | 学生能按文档解释设计逻辑和测试风险 |
-| Phase 1 基准机复现 | 复现公开 spinning tricopter 结构和基础固件 | 完成无桨电气测试、伺服变距测试和地面联调 |
-| Phase 2 实验室调试 | 完成电机、伺服、IMU、遥控、日志和系留测试 | 可在安全架或系留状态下稳定进入低风险测试流程 |
-| Phase 3 室外测试 | 验证普通三旋翼模式、旋转模式和基础方向控制 | 形成视频、日志、功耗和故障记录 |
-| Phase 4 数据建模 | 建立旋转速度、升力、功耗、振动和漂移模型 | 得到可复现实验曲线和设计约束 |
-| Phase 5 自研原型 | 设计新的结构、控制器和实验平台 | 新原型设计评审通过并进入加工 |
+| 🧭 Phase 0 | Documentation, literature review, safety planning | Students can explain the design, risks, and test plan |
+| 🧱 Phase 1 | Baseline reproduction | Airframe assembled, wiring checked, firmware loaded |
+| 🧪 Phase 2 | Lab debugging | Prop-off tests, servo tests, motor direction tests, limited thrust tests |
+| 🪢 Phase 3 | Tethered tests | Safe low-power spinning tests with usable logs |
+| 🌤️ Phase 4 | Outdoor tests | Short controlled flights in normal and spinning modes |
+| 📊 Phase 5 | Modeling and analysis | Power, spin rate, lift, vibration, and drift data summarized |
+| 🚀 Phase 6 | Our own prototype | New design proposal approved from baseline evidence |
 
-## Repository Layout
+<p align="center">
+  <img src="assets/experiment_pipeline.svg" alt="Experiment pipeline" width="100%">
+</p>
+
+---
+
+## 🛠️ Baseline Reproduction Target
+
+The first baseline aircraft should stay close to the public Cyclone-Rotor-style design, because the goal is learning and measurement.
+
+| Subsystem | Baseline choice | Why |
+| --- | --- | --- |
+| 🧊 Airframe | Center hub plus three rotating carbon arms | Matches public reference and keeps geometry understandable |
+| 🪶 Winged arms | Lightweight foam or printed airfoil sections | Lets the spinning frame generate lift |
+| 🚁 Tip propulsion | Three brushless motors and propellers | Provides thrust and drives airframe rotation |
+| ⚙️ Pitch mechanism | One center servo coupled to all three arms | Simple enough for the first reproduction |
+| 🧠 Flight controller | dRehmFlight / Teensy-style rapid prototype path | Easier for students to modify custom mixing |
+| 📡 Sensors | IMU, receiver, voltage/current sensing, optional lidar | Minimum data for safe debugging and efficiency comparison |
+| 📦 Logging | Serial logs, video, power data, configuration notes | Every test must be reproducible |
+
+---
+
+## 🧪 Experiment Strategy
+
+The aircraft should earn permission step by step. No free flight before the lower-risk tests are passed.
+
+<p align="center">
+  <img src="assets/safety_envelope.svg" alt="Spinning VTOL safety envelope" width="100%">
+</p>
+
+| Stage | Test type | Main question |
+| --- | --- | --- |
+| A | Propeller-off bench tests | Are wiring, firmware, failsafe, IMU, servo limits, and motor order correct? |
+| B | Captive propeller-on tests | Does the aircraft produce thrust without vibration, overheating, or overcurrent? |
+| C | Tethered tests | Can it enter low-risk spinning mode and record useful data? |
+| D | Outdoor low-altitude tests | Can it fly safely in normal mode and short spinning-mode trials? |
+| E | Data analysis | Is spinning mode more efficient for our hardware, not just in videos? |
+
+<p align="center">
+  <img src="assets/data_dashboard.svg" alt="Example data dashboard for spinning VTOL experiments" width="100%">
+</p>
+
+---
+
+## 📦 Deliverables
+
+Students should produce engineering evidence, not just a flying demo.
+
+| Deliverable | Expected content |
+| --- | --- |
+| 📐 Reproduction design package | BOM, CAD source, printed parts, assembly photos, mass and center-of-gravity records |
+| 🔌 Electronics package | Wiring diagram, power budget, receiver mapping, ESC and servo notes |
+| 🧠 Firmware package | Controller version, custom mixing logic, safety limits, parameter files |
+| 🧪 Lab test report | Prop-off checks, servo limits, motor direction, current, vibration, temperature |
+| 🪢 Tethered test report | Short spinning tests, video, logs, spin rate, power, height behavior |
+| 🌤️ Outdoor test report | Flight plan, safety boundary, logs, abort reasons, lessons learned |
+| 📊 Data report | Hover power, spin rate, drift, vibration, failure modes, design constraints |
+| 🚀 Next prototype proposal | Our own geometry, expected improvement, risk matrix, budget, validation plan |
+
+---
+
+## 🧰 Repository Structure
 
 ```text
 Auto-Gyro MultiRotor Prototype/
 ├── README.md
+├── assets/
+│   ├── spinning_vtol_banner.svg
+│   ├── system_overview.svg
+│   ├── cyclone_geometry.svg
+│   ├── control_stack.svg
+│   ├── reproduction_roadmap.svg
+│   ├── experiment_pipeline.svg
+│   ├── safety_envelope.svg
+│   ├── data_dashboard.svg
+│   └── prototype_evolution.svg
 ├── docs/
 │   ├── technical_background.md
 │   ├── reproduction_plan.md
@@ -67,7 +267,7 @@ Auto-Gyro MultiRotor Prototype/
     └── logbook_template.md
 ```
 
-后续硬件、CAD、固件、仿真和数据可以按下面结构补充：
+Planned future folders:
 
 ```text
 hardware/cad/
@@ -81,38 +281,55 @@ experiments/tethered_tests/
 experiments/outdoor_tests/
 ```
 
-## Core Deliverables
+---
 
-学生第一阶段应至少交付：
+## ✅ Safety Rules
 
-| 交付物 | 内容 |
+Spinning VTOL aircraft are high-risk prototypes. In spinning mode, the whole airframe becomes a rotating structure.
+
+- 🧤 Remove propellers for firmware, wiring, receiver, and motor-order tests.
+- 🛑 Test the physical kill switch and RC failsafe before every powered run.
+- 🪢 Use captive and tethered tests before outdoor free flight.
+- 🔋 Monitor current, voltage sag, motor temperature, ESC temperature, and servo temperature.
+- 🧍 Keep all people outside the safety boundary.
+- 📝 Log every test, including failed tests and aborted tests.
+- 🚫 Do not perform single-person propeller-on testing.
+
+---
+
+## 📊 Evaluation Metrics
+
+| Category | Metrics |
 | --- | --- |
-| 复现设计包 | BOM、CAD/打印件来源、装配照片、接线图、质量和重心记录 |
-| 固件记录 | 控制器版本、修改点、混控逻辑、参数文件、传感器校准结果 |
-| 实验室调试记录 | 无桨测试、伺服测试、电机方向测试、振动和温升记录 |
-| 系留和室外测试记录 | 测试计划、视频、飞行日志、故障和中止原因 |
-| 数据分析报告 | 悬停功耗、旋转速度、升力、漂移、控制效果和安全问题 |
-| 自研方案提案 | 新结构设计目标、关键假设、风险、验证实验和预算 |
+| Efficiency | hover power, W/N, estimated endurance, power in normal mode vs. spinning mode |
+| Spin dynamics | rpm or rev/s, spin-rate stability, spin-up time, spin-down time |
+| Control | height error, horizontal drift, response to direction commands, phase error |
+| Structure | vibration spectrum, hub temperature, arm-root stress signs, fastener loosening |
+| Electrical system | current peak, voltage sag, ESC temperature, servo current, BEC stability |
+| Fault tolerance | behavior under motor limiting, simulated actuator faults, controlled landing quality |
+| Safety | abort count, failsafe correctness, test boundary violations, post-test damage |
 
-## Evaluation Metrics
+---
 
-| 类别 | 推荐指标 |
-| --- | --- |
-| 悬停效率 | 同等重量下的平均功率 W、W/N、续航估计 |
-| 旋转状态 | 转速 rev/s 或 rpm、转速波动、进入和退出旋转模式时间 |
-| 控制性能 | 高度误差、水平漂移、姿态/相位估计误差、控制响应延迟 |
-| 结构可靠性 | 轮毂温升、轴承状态、臂根应力、振动谱、紧固件松动 |
-| 电气安全 | 电流峰值、ESC 温度、电池电压下陷、失控保护是否触发 |
-| 容错潜力 | 单电机降级测试、双电机失效仿真、可控降落能力 |
+## 🔗 References
 
-## Key References
+### Core project style reference
 
-参考资料集中整理在 [docs/references.md](docs/references.md)。第一阶段最重要的是：
+- [ControlSystemLab-UNNC-UG/SEP-OmniCopter-2026](https://github.com/ControlSystemLab-UNNC-UG/SEP-OmniCopter-2026)
 
-- [SEP-OmniCopter-2026](https://github.com/ControlSystemLab-UNNC-UG/SEP-OmniCopter-2026)：参考其文档组织方式和实验路线表达方式。
-- [The "Cyclone-Rotor" UFO Drone](https://hackaday.io/project/186410-the-cyclone-rotor-ufo-drone)：复现阶段的主要公开结构参考。
-- [dRehmFlight](https://github.com/nickrehm/dRehmFlight)：适合教学和快速原型修改的开源 VTOL 控制器参考。
+### Spinning VTOL and Cyclone-Rotor references
 
-## Safety Position
+- [The "Cyclone-Rotor" UFO Drone](https://hackaday.io/project/186410-the-cyclone-rotor-ufo-drone)
+- [Turn Drone Into A Large Propeller To Increase Hover Efficiency](https://hackaday.com/2022/07/24/turn-drone-into-a-large-propeller-to-increase-hover-efficiency/)
+- [Clever Control Loop Makes This Spinning Drone Fault-Tolerant](https://hackaday.com/2022/11/09/clever-control-loop-makes-this-spinning-drone-fault-tolerant/)
+- [Maxi-efficient spinning drone concept from DroneDJ](https://dronedj.com/2022/11/10/maxi-efficient-spinning-drone-concept-from-dronedjs-favorite-mad-scientist/)
 
-本项目的 spinning mode 会让整个机体成为高速旋转部件。实验必须按“无桨、电机限幅、安全架、系留、小油门、室外隔离区”的顺序逐级推进。任何学生不得单独进行带桨测试、室外测试或故障注入测试。
+### Flight controller reference
+
+- [nickrehm/dRehmFlight](https://github.com/nickrehm/dRehmFlight)
+
+### Provided videos
+
+- [Reference Video 1](https://www.youtube.com/watch?v=7JH1_ZKV7t4)
+- [Reference Video 2](https://www.youtube.com/watch?v=I3D559DNa04)
+- [Reference Video 3](https://www.youtube.com/watch?v=Lg53qtmgPnY)

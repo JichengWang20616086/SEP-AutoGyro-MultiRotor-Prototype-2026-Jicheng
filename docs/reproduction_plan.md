@@ -1,108 +1,143 @@
-# Reproduction Plan
+# 🧱 Reproduction Plan
 
-## 1. Reproduction Goal
+<p align="center">
+  <img src="../assets/prototype_evolution.svg" alt="Prototype evolution" width="100%">
+</p>
 
-第一阶段要复现的是一个可实验、可测量、可迭代的基准机，而不是一次性做出最终产品。建议学生以 Nicholas Rehm 的 Cyclone-Rotor / spinning tricopter 公开资料为主线，先复现以下能力：
+## 🎯 1. Reproduction Goal
 
-1. 普通三旋翼模式下可以完成基础地面联调和低风险悬停验证。
-2. 中心变距机构可以同步改变三根带翼旋臂的角度。
-3. 在安全架或系留条件下进入 spinning mode，并记录转速、功耗和高度变化。
-4. 在室外隔离区域完成短时间 spinning mode 测试。
-5. 形成可复现的装配、调参、测试和数据分析文档。
+The first aircraft is a **baseline reproduction**, not the final research aircraft.
 
-## 2. System Architecture
+Students should reproduce a public Cyclone-Rotor-style spinning tricopter closely enough to:
 
-建议第一台基准机采用尽量接近公开参考的结构：
+- 🧩 understand the geometry and mechanism;
+- 🔌 debug the electronics and firmware safely;
+- 🪢 run tethered spinning-mode tests;
+- 🌤️ perform short outdoor tests;
+- 📊 collect data for a new prototype proposal.
 
-| 子系统 | 推荐复现方案 | 备注 |
+The baseline aircraft succeeds when it becomes a measurable platform, even if it is not elegant or high-performance.
+
+---
+
+## 🧭 2. Target Architecture
+
+<p align="center">
+  <img src="../assets/cyclone_geometry.svg" alt="Cyclone-Rotor geometry concept" width="100%">
+</p>
+
+| Subsystem | Baseline reproduction choice | Notes |
 | --- | --- | --- |
-| 机体 | 中心轮毂 + 三根碳管旋臂 | 先用公开 STL 或相同功能的自制件 |
-| 升力/旋转 | 三个臂端电机和螺旋桨 | 先不要追求极限推重比 |
-| 翼型 | 轻质泡沫板或轻质 3D 打印翼型 | 必须称重并记录翼型尺寸 |
-| 变距 | 中心单伺服同步改变三臂角度 | 复现阶段先避免三伺服复杂度 |
-| 控制器 | dRehmFlight / Teensy 4.x 路线优先 | 便于学生阅读和修改混控代码 |
-| 传感器 | IMU、遥控接收机、电压电流、可选 lidar | lidar 主要用于更一致的高度数据 |
-| 数据记录 | 串口日志、视频、功率计或电流传感器 | 每次测试要能复盘 |
+| 🧊 Airframe | Center hub plus three carbon-fiber arms | Keep geometry close to the public reference |
+| 🪶 Lifting surfaces | Foam-board or lightweight printed airfoil sections | Record chord, span, mass, and mounting angle |
+| 🚀 Propulsion | Three tip motors with matched propellers | Avoid extreme thrust-to-weight choices at first |
+| ⚙️ Pitch mechanism | One center servo coupled to all arms | Simpler than independent three-servo pitch |
+| 🧠 Controller | dRehmFlight / Teensy-style path preferred | Easier for custom mixing and student learning |
+| 📡 Sensors | IMU, receiver, voltage/current sensor, optional lidar | Power and height data are essential |
+| 🧾 Logging | Serial logs, test video, power readings, configuration notes | No serious test without records |
 
-## 3. Build Readiness Checklist
+---
 
-开始采购和加工前，学生必须完成：
+## ✅ 3. Build Readiness
 
-- 读完 [技术背景](technical_background.md) 和 [安全清单](../hardware/safety_checklist.md)。
-- 画出自己的系统框图，标明电池、BEC、ESC、伺服、飞控、接收机和传感器。
-- 给出初版 BOM，并标明每个关键件的替代型号。
-- 估算整机质量、推重比、电池电流和伺服负载。
-- 说明每个打印件或加工件的材料、填充率、层高、受力方向和失效风险。
-- 通过导师或实验室负责人的安全评审。
+Before ordering parts or printing major structures, students must prepare:
 
-## 4. Mechanical Reproduction
-
-建议按以下顺序装配：
-
-1. 打印或加工中心轮毂、轮毂盖、臂齿轮、伺服齿轮、电机座、限位件。
-2. 单独检查轴承压入、碳管同轴度、齿轮啮合和限位间隙。
-3. 安装中心伺服，确认三根旋臂可以同步改变角度且无卡滞。
-4. 安装电机座，保证三个电机的安装角度一致。
-5. 安装翼型，记录翼型弦长、展长、安装角和粘接方式。
-6. 称量每根旋臂的质量，尽量做动平衡和静平衡。
-7. 固定电池和电子设备，记录重心位置。
-
-每次结构修改都要在 `experiments/logbook_template.md` 的格式下记录版本号。不要只在聊天或口头交流里保存设计变化。
-
-## 5. Electronics and Firmware
-
-复现阶段建议优先走 dRehmFlight 路线，因为它面向小型 VTOL 快速原型，代码结构适合学生修改混控逻辑。标准 Betaflight、PX4 或 ArduPilot 可以用于普通三旋翼或后续研究，但 spinning mode 通常需要较大固件改动。
-
-最低联调顺序：
-
-1. 飞控上电，确认 IMU 姿态方向正确。
-2. 接收机通道映射正确，急停和解锁逻辑可靠。
-3. ESC 校准完成，三个电机空载响应一致。
-4. 伺服 PWM 范围受限，不允许超过机械限位。
-5. 无桨状态下验证三旋翼混控方向。
-6. 无桨状态下验证伺服角度随模式开关变化。
-7. 低油门带桨地面固定测试，确认没有异常振动、过流或过热。
-8. 写入 spinning mode 的转速、相位和推力调制日志。
-
-建议在固件中明确保留以下限幅：
-
-- 最大油门。
-- 最大伺服角速度。
-- 最大伺服角。
-- 最大 yaw rate 或 spinning rate。
-- 低电压自动降级或降落逻辑。
-- 遥控信号丢失后的失效保护。
-
-## 6. First Prototype Acceptance Criteria
-
-基准机只有在满足以下条件后，才允许进入室外自由飞行测试：
-
-| 类别 | 通过标准 |
+| Required item | Acceptance standard |
 | --- | --- |
-| 结构 | 所有旋臂、轮毂、电机座、翼型和电池固定件完成检查，无裂纹和松动 |
-| 电气 | 电流、电压、ESC 温度和伺服电源余量在安全范围内 |
-| 控制 | 无桨混控方向全部正确，急停和失控保护已实测 |
-| 日志 | 至少能记录时间、电机命令、伺服角、IMU、气压或高度、电池电压 |
-| 实验室测试 | 完成安全架或系留状态下的低油门、短时 spinning mode 测试 |
-| 团队准备 | 至少两名学生能独立说明测试流程和中止条件 |
+| 📚 Literature notes | Explain the public reference aircraft and why it spins |
+| 🧭 System diagram | Show battery, BEC, ESCs, servo, controller, receiver, and sensors |
+| 📦 BOM v1 | Include alternatives and estimated cost |
+| ⚖️ Mass estimate | Include airframe, battery, electronics, arms, motors, propellers |
+| 🔋 Power estimate | Check motor current, servo current, BEC margin, battery capability |
+| 🧱 Mechanical risk review | Identify hub, arm root, motor mount, and servo gear failure risks |
+| 🛡️ Safety review | Approved by supervisor or lab safety lead before propeller-on tests |
 
-## 7. Path to Our Own Prototype
+---
 
-复现不是终点。学生完成基准机后，应基于数据提出第二代方案。可以比较的方向包括：
+## 🛠️ 4. Mechanical Build Sequence
 
-| 设计方向 | 要验证的问题 |
+Recommended order:
+
+1. 🧊 Print or machine the center hub, hub cover, arm gears, servo gear, motor mounts, and limit stops.
+2. 📏 Check bearing fit, arm alignment, gear mesh, servo range, and mechanical clearances.
+3. ⚙️ Install the center servo and verify synchronized arm pitch motion.
+4. 🚀 Install motor mounts and confirm all three motor angles are consistent.
+5. 🪶 Mount airfoil sections and record chord, span, angle, glue/tape method, and mass.
+6. ⚖️ Measure each arm mass and perform basic static balance.
+7. 🔋 Mount battery and electronics, then record center of gravity.
+8. 🧾 Photograph the build and write the vehicle version in the experiment logbook.
+
+Do not rely on memory. Every structural change should appear in the repository.
+
+---
+
+## 🔌 5. Electronics and Firmware
+
+<p align="center">
+  <img src="../assets/control_stack.svg" alt="Control stack" width="100%">
+</p>
+
+Minimum integration sequence:
+
+| Step | Test | Pass condition |
+| --- | --- | --- |
+| 1 | Flight controller powers on | Stable voltage, no overheating |
+| 2 | IMU orientation check | Roll, pitch, and yaw directions match the airframe |
+| 3 | Receiver mapping | Channels, arming, mode switch, and kill switch work |
+| 4 | ESC and motor check | Correct motor order, direction, and response |
+| 5 | Servo range check | No binding, no limit impact, safe PWM range |
+| 6 | Propeller-off mixer test | Normal and spinning-mode commands behave as expected |
+| 7 | Captive low-throttle test | No abnormal vibration, overcurrent, or heating |
+| 8 | Logging test | Motor commands, servo command, IMU, voltage/current are recorded |
+
+Recommended firmware safety limits:
+
+- 🛑 maximum throttle;
+- ⚙️ maximum servo angle and servo slew rate;
+- 🌀 maximum spin rate or yaw rate;
+- 🔋 low-voltage behavior;
+- 📡 RC failsafe behavior;
+- 🧯 kill-switch behavior.
+
+---
+
+## 🧪 6. First Prototype Acceptance Criteria
+
+The first baseline aircraft can move to outdoor testing only after:
+
+| Category | Required evidence |
 | --- | --- |
-| 单伺服同步变距 | 结构简单，但控制自由度有限 |
-| 三伺服独立变距 | 控制潜力更高，但重量、失效模式和同步问题更复杂 |
-| 中心反转模块 | 可能解决载荷或相机不随整机旋转的问题 |
-| 更大半径低转速 | 可能提高效率，但结构载荷和场地风险增加 |
-| 更小型安全样机 | 便于频繁实验，但效率收益可能不明显 |
-| 多传感器相位估计 | 可能提升方向控制，但会增加系统复杂度 |
+| 🧱 Structure | No cracks, no loose arms, no loose airfoils, no loose battery mount |
+| 🔌 Electronics | Voltage, current, ESC temperature, servo temperature, and BEC margin are safe |
+| 🧠 Control | Propeller-off mixing direction and failsafe behavior are verified |
+| 🧾 Logging | Time, motor command, servo command, IMU, voltage/current, and height if available |
+| 🪢 Tethered tests | Low-power spinning-mode tests completed without unexplained faults |
+| 👥 Team readiness | At least two students can explain the test goal, abort conditions, and emergency procedure |
 
-第二代原型的设计评审必须包含：
+---
 
-- 与基准机相比的明确改进目标。
-- 新结构的风险矩阵。
-- 建模假设和预期实验。
-- 预算、加工周期和备件计划。
-- 失败后如何回退到基准机继续实验。
+## 🚀 7. Path to Our Own Prototype
+
+<p align="center">
+  <img src="../assets/reproduction_roadmap.svg" alt="Reproduction roadmap" width="100%">
+</p>
+
+After reproduction, students should propose a new prototype based on data.
+
+| Possible design direction | Question to answer |
+| --- | --- |
+| ⚙️ Single-servo synchronized pitch | Is the simple mechanism reliable enough? |
+| 🎛️ Three independent pitch servos | Does extra control authority justify mass and complexity? |
+| 🧭 Dedicated phase sensor | Does better phase estimation improve direction control? |
+| 🌀 Larger radius, lower spin rate | Does efficiency improve without excessive structural risk? |
+| 🪶 Improved airfoil arms | Can lift increase without drag and vibration penalties? |
+| 🛰️ Non-rotating payload module | Can the aircraft carry sensors without spinning the payload? |
+
+The next-generation proposal must include:
+
+- 🎯 clear improvement target;
+- 📊 evidence from the baseline;
+- 🧱 new geometry and risk matrix;
+- 💰 cost and manufacturing plan;
+- 🧪 validation experiments;
+- 🔁 fallback plan if the new design fails.

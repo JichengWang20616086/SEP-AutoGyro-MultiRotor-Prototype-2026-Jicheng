@@ -1,6 +1,6 @@
-# Experiment Logbook Template
+# 🧾 Experiment Logbook Template
 
-复制本模板到具体实验目录，例如：
+Copy this file into a specific experiment folder, for example:
 
 ```text
 experiments/bench_tests/BENCH-2026-XX-XX-01.md
@@ -8,7 +8,13 @@ experiments/tethered_tests/TETH-2026-XX-XX-01.md
 experiments/outdoor_tests/OUT-2026-XX-XX-01.md
 ```
 
-## Experiment ID
+<p align="center">
+  <img src="../assets/data_dashboard.svg" alt="Experiment data dashboard" width="100%">
+</p>
+
+---
+
+## 🧭 Experiment ID
 
 - ID:
 - Date:
@@ -17,7 +23,9 @@ experiments/outdoor_tests/OUT-2026-XX-XX-01.md
 - Test lead:
 - Safety observer:
 
-## Vehicle Configuration
+---
+
+## 🛩️ Vehicle Configuration
 
 - Vehicle version:
 - Firmware version:
@@ -27,12 +35,14 @@ experiments/outdoor_tests/OUT-2026-XX-XX-01.md
 - Motor:
 - ESC:
 - Servo:
-- AUW:
-- CG location:
-- Wing dimensions:
+- All-up weight:
+- Center of gravity:
+- Wing chord/span:
 - Arm length:
 
-## Test Objective
+---
+
+## 🎯 Test Objective
 
 What is the single main question for this test?
 
@@ -40,7 +50,9 @@ What is the single main question for this test?
 Example: Measure hover power at three servo angles in tethered spinning mode.
 ```
 
-## Pre-Test Checklist
+---
+
+## ✅ Pre-Test Checklist
 
 | Item | Pass/Fail | Notes |
 | --- | --- | --- |
@@ -52,7 +64,9 @@ Example: Measure hover power at three servo angles in tethered spinning mode.
 | Weather or lab condition checked |  |  |
 | Abort conditions reviewed |  |  |
 
-## Test Procedure
+---
+
+## 🧪 Test Procedure
 
 1. 
 2. 
@@ -60,7 +74,9 @@ Example: Measure hover power at three servo angles in tethered spinning mode.
 4. 
 5. 
 
-## Data Artifacts
+---
+
+## 📦 Data Artifacts
 
 - Video:
 - Flight log:
@@ -69,7 +85,9 @@ Example: Measure hover power at three servo angles in tethered spinning mode.
 - Parameter file:
 - Notes:
 
-## Results
+---
+
+## 📊 Results
 
 | Metric | Value | Notes |
 | --- | --- | --- |
@@ -82,18 +100,24 @@ Example: Measure hover power at three servo angles in tethered spinning mode.
 | Max ESC temperature |  |  |
 | Max servo temperature |  |  |
 
-## Observations
+---
+
+## 👀 Observations
 
 - 
 - 
 - 
 
-## Issues and Failure Modes
+---
+
+## ⚠️ Issues and Failure Modes
 
 - 
 - 
 
-## Decision
+---
+
+## 🔁 Decision
 
 - [ ] Repeat same test
 - [ ] Proceed to next test

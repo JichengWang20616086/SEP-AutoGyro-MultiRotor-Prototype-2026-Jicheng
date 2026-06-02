@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">Spinning VTOL system overview</title>
+  <desc id="desc">A block diagram showing the major subsystems of a spinning VTOL prototype.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07111f"/>
+      <stop offset="1" stop-color="#132a3f"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L9,3 L0,6 Z" fill="#dffaff"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="520" rx="18" fill="url(#bg)"/>
+  <text x="58" y="62" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="800">Spinning VTOL system overview</text>
+  <text x="58" y="94" fill="#b8d8f8" font-family="Segoe UI, Arial, sans-serif" font-size="18">The prototype combines airframe rotation, wing lift, tip propulsion, servo pitch, and phase-aware control.</text>
+
+  <g transform="translate(600 275)">
+    <circle r="86" fill="#10233b" stroke="#ffffff" stroke-width="4"/>
+    <circle r="32" fill="#ffcf5c"/>
+    <text y="8" text-anchor="middle" fill="#07111f" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800">HUB</text>
+    <g stroke="#e8f7ff" stroke-width="12" stroke-linecap="round">
+      <path d="M0 -40 L0 -190"/>
+      <path d="M35 20 L166 96"/>
+      <path d="M-35 20 L-166 96"/>
+    </g>
+    <g fill="#36cfc9" stroke="#ffffff" stroke-width="3">
+      <ellipse cx="0" cy="-180" rx="58" ry="20" transform="rotate(-8 0 -180)"/>
+      <ellipse cx="158" cy="91" rx="58" ry="20" transform="rotate(28 158 91)"/>
+      <ellipse cx="-158" cy="91" rx="58" ry="20" transform="rotate(-28 -158 91)"/>
+    </g>
+    <g fill="#ff8a4c" stroke="#fff4d7" stroke-width="4">
+      <circle cx="0" cy="-218" r="22"/>
+      <circle cx="196" cy="113" r="22"/>
+      <circle cx="-196" cy="113" r="22"/>
+    </g>
+    <circle r="234" fill="none" stroke="#4ee8ff" stroke-width="2" stroke-dasharray="8 10" opacity="0.45"/>
+  </g>
+
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#ffffff">
+    <rect x="72" y="166" width="242" height="70" rx="14" fill="#36cfc9" opacity="0.18" stroke="#36cfc9"/>
+    <text x="96" y="194" font-weight="800">🪶 Winged arms</text>
+    <text x="96" y="218" fill="#b8d8f8" font-size="13">Generate lift during rotation</text>
+    <rect x="72" y="282" width="242" height="70" rx="14" fill="#ff8a4c" opacity="0.18" stroke="#ff8a4c"/>
+    <text x="96" y="310" font-weight="800">🚀 Tip propulsion</text>
+    <text x="96" y="334" fill="#b8d8f8" font-size="13">Drives spin and thrust</text>
+    <rect x="886" y="166" width="242" height="70" rx="14" fill="#ffcf5c" opacity="0.18" stroke="#ffcf5c"/>
+    <text x="910" y="194" font-weight="800">⚙️ Pitch mechanism</text>
+    <text x="910" y="218" fill="#b8d8f8" font-size="13">Controls arm angle</text>
+    <rect x="886" y="282" width="242" height="70" rx="14" fill="#8a63d2" opacity="0.22" stroke="#bca5ff"/>
+    <text x="910" y="310" font-weight="800">🧠 Phase-aware control</text>
+    <text x="910" y="334" fill="#b8d8f8" font-size="13">Maps commands while rotating</text>
+  </g>
+  <g stroke="#dffaff" stroke-width="3" fill="none" marker-end="url(#arrow)" opacity="0.75">
+    <path d="M314 201 C390 202 426 226 478 248"/>
+    <path d="M314 317 C382 314 430 304 480 292"/>
+    <path d="M886 201 C804 202 772 226 722 248"/>
+    <path d="M886 317 C812 316 772 304 722 292"/>
+  </g>
+</svg>

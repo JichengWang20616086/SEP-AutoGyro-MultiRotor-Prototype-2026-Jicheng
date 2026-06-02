@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">Prototype evolution</title>
+  <desc id="desc">A visual sequence from public baseline reproduction to measured baseline to original prototype.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07111f"/>
+      <stop offset="1" stop-color="#1d173b"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="4" orient="auto">
+      <path d="M0,0 L12,4 L0,8 Z" fill="#ffcf5c"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="420" rx="18" fill="url(#bg)"/>
+  <text x="58" y="62" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="800">From reproduction to our own prototype</text>
+  <text x="58" y="94" fill="#b8d8f8" font-family="Segoe UI, Arial, sans-serif" font-size="18">The baseline aircraft is a controlled way to learn what should change.</text>
+  <g font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">
+    <g transform="translate(220 240)">
+      <rect x="-145" y="-94" width="290" height="188" rx="18" fill="#36cfc9" opacity="0.14" stroke="#36cfc9"/>
+      <circle r="42" fill="#36cfc9"/>
+      <text y="8" fill="#07111f" font-size="24" font-weight="900">1</text>
+      <text y="76" fill="#ffffff" font-size="22" font-weight="800">Public baseline</text>
+      <text y="104" fill="#b8d8f8" font-size="15">Reproduce the known layout</text>
+    </g>
+    <g transform="translate(600 240)">
+      <rect x="-145" y="-94" width="290" height="188" rx="18" fill="#ffcf5c" opacity="0.15" stroke="#ffcf5c"/>
+      <circle r="42" fill="#ffcf5c"/>
+      <text y="8" fill="#07111f" font-size="24" font-weight="900">2</text>
+      <text y="76" fill="#ffffff" font-size="22" font-weight="800">Measured baseline</text>
+      <text y="104" fill="#b8d8f8" font-size="15">Power · spin · vibration · drift</text>
+    </g>
+    <g transform="translate(980 240)">
+      <rect x="-145" y="-94" width="290" height="188" rx="18" fill="#8a63d2" opacity="0.20" stroke="#bca5ff"/>
+      <circle r="42" fill="#8a63d2"/>
+      <text y="8" fill="#ffffff" font-size="24" font-weight="900">3</text>
+      <text y="76" fill="#ffffff" font-size="22" font-weight="800">Our prototype</text>
+      <text y="104" fill="#b8d8f8" font-size="15">New geometry from evidence</text>
+    </g>
+  </g>
+  <g stroke="#ffcf5c" stroke-width="5" fill="none" marker-end="url(#arrow)">
+    <path d="M365 240 H455"/>
+    <path d="M745 240 H835"/>
+  </g>
+</svg>

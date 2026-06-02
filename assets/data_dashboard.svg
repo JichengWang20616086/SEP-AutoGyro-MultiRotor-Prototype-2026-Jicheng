@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">Experiment data dashboard</title>
+  <desc id="desc">A stylized dashboard with power, spin rate, height error, and thermal metrics.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#06121f"/>
+      <stop offset="1" stop-color="#172945"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="520" rx="18" fill="url(#bg)"/>
+  <text x="58" y="62" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="800">Evidence we need from every serious test</text>
+  <text x="58" y="94" fill="#b8d8f8" font-family="Segoe UI, Arial, sans-serif" font-size="18">A flying demo is not enough. The baseline must become a measurable aircraft.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="58" y="134" width="330" height="160" rx="16" fill="#36cfc9" opacity="0.12" stroke="#36cfc9"/>
+    <text x="82" y="168" fill="#ffffff" font-size="20" font-weight="800">⚡ Power</text>
+    <polyline points="90,252 130,236 170,242 210,204 250,218 292,176 350,198" fill="none" stroke="#36cfc9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="82" y="276" fill="#b8d8f8" font-size="13">voltage · current · W/N · endurance</text>
+
+    <rect x="430" y="134" width="330" height="160" rx="16" fill="#ffcf5c" opacity="0.12" stroke="#ffcf5c"/>
+    <text x="454" y="168" fill="#ffffff" font-size="20" font-weight="800">🌀 Spin rate</text>
+    <path d="M498 240 C538 188 604 188 644 240" fill="none" stroke="#ffcf5c" stroke-width="6" stroke-linecap="round"/>
+    <path d="M652 230 L644 246 L628 238" fill="none" stroke="#ffcf5c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="454" y="276" fill="#b8d8f8" font-size="13">rpm · phase · spin-up · spin-down</text>
+
+    <rect x="802" y="134" width="330" height="160" rx="16" fill="#8a63d2" opacity="0.16" stroke="#bca5ff"/>
+    <text x="826" y="168" fill="#ffffff" font-size="20" font-weight="800">📍 Tracking</text>
+    <line x1="846" y1="246" x2="1092" y2="246" stroke="#b8d8f8" stroke-width="2" opacity="0.5"/>
+    <polyline points="846,232 886,250 926,238 966,256 1006,224 1046,236 1092,220" fill="none" stroke="#bca5ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="826" y="276" fill="#b8d8f8" font-size="13">height error · drift · command response</text>
+
+    <rect x="58" y="332" width="330" height="116" rx="16" fill="#ff8a4c" opacity="0.13" stroke="#ff8a4c"/>
+    <text x="82" y="370" fill="#ffffff" font-size="20" font-weight="800">🌡️ Thermal limits</text>
+    <text x="82" y="410" fill="#b8d8f8" font-size="14">motor · ESC · servo · BEC</text>
+
+    <rect x="430" y="332" width="330" height="116" rx="16" fill="#4ee8ff" opacity="0.12" stroke="#4ee8ff"/>
+    <text x="454" y="370" fill="#ffffff" font-size="20" font-weight="800">📳 Vibration</text>
+    <text x="454" y="410" fill="#b8d8f8" font-size="14">IMU noise · hub balance · arm resonance</text>
+
+    <rect x="802" y="332" width="330" height="116" rx="16" fill="#ffffff" opacity="0.10" stroke="#ffffff"/>
+    <text x="826" y="370" fill="#ffffff" font-size="20" font-weight="800">🧾 Configuration</text>
+    <text x="826" y="410" fill="#b8d8f8" font-size="14">battery · propeller · firmware · mass</text>
+  </g>
+</svg>

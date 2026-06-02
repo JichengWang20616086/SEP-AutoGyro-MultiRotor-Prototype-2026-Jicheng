@@ -1,70 +1,86 @@
-# Safety Checklist
+# 🛡️ Safety Checklist
 
-Spinning VTOL 是高速旋转飞行器。任何带桨测试都必须把它视作高风险实验，而不是普通航模调试。
+Spinning VTOL testing is high-risk. In spinning mode, the whole aircraft becomes a rotating structure. Treat every propeller-on test as an experiment that can fail suddenly.
 
-## 1. General Rules
+<p align="center">
+  <img src="../assets/safety_envelope.svg" alt="Safety envelope" width="100%">
+</p>
 
-- 不允许单人带桨测试。
-- 不允许未经导师或安全负责人批准的室外测试。
-- 不允许在人、车辆、建筑、树木、电线附近测试。
-- 不允许在日志不可用、急停不可用或遥控 failsafe 未验证时测试。
-- 不允许跳过无桨测试直接带桨运行。
-- 不允许在结构件有裂纹、松动或异常噪声时继续测试。
+---
 
-## 2. Before Power-On
+## 🚫 1. General Rules
 
-| 检查项 | 结果 |
-| --- | --- |
-| 电池外观正常，无鼓包、破皮、过放记录 |  |
-| 电源正负极、BEC 输出、伺服供电已核对 |  |
-| 飞控、接收机、ESC、伺服固定牢靠 |  |
-| 所有旋臂、电机座、翼型、轮毂盖已紧固 |  |
-| 旋臂转动范围内没有导线干涉 |  |
-| 伺服机械限位和软件限幅已确认 |  |
-| 急停开关位置已向全体成员说明 |  |
-| 测试编号、目标和中止条件已记录 |  |
+- Do not perform propeller-on tests alone.
+- Do not perform outdoor tests without supervisor or safety-lead approval.
+- Do not test near people, vehicles, buildings, trees, roads, or overhead wires.
+- Do not run propeller-on tests if logs, kill switch, or failsafe behavior are unverified.
+- Do not skip propeller-off checks.
+- Do not continue testing if a structural part cracks, loosens, rubs, or makes unexplained noise.
 
-## 3. Propeller-Off Checks
+---
 
-| 检查项 | 结果 |
-| --- | --- |
-| IMU 姿态方向正确 |  |
-| 遥控通道方向正确 |  |
-| 解锁和上锁逻辑正确 |  |
-| failsafe 触发后电机命令归零或进入预期安全状态 |  |
-| 伺服角度不会撞限位 |  |
-| 电机编号和控制器输出一致 |  |
-| 日志能正常保存 |  |
+## 🔋 2. Before Power-On
 
-## 4. Propeller-On Checks
+| Check | Pass/Fail | Notes |
+| --- | --- | --- |
+| Battery has no swelling, damage, or over-discharge history |  |  |
+| Battery polarity, BEC output, controller supply, and servo supply checked |  |  |
+| Flight controller, receiver, ESCs, and servo are secured |  |  |
+| Arms, motor mounts, airfoils, hub cover, and battery mount are secure |  |  |
+| Wires cannot interfere with arm motion |  |  |
+| Servo mechanical limits and software limits are verified |  |  |
+| Kill switch location is known to all team members |  |  |
+| Test ID, objective, and abort conditions are recorded |  |  |
 
-| 检查项 | 结果 |
-| --- | --- |
-| 所有人位于安全边界外 |  |
-| 操作者佩戴护目镜 |  |
-| 机体固定或系留方式可靠 |  |
-| 初始油门限幅已设置 |  |
-| 测试时间限制已设置 |  |
-| 急停人员已就位 |  |
-| 灭火设备和 LiPo 防火袋在场 |  |
+---
 
-## 5. Immediate Abort Conditions
+## 🔌 3. Propeller-Off Checks
 
-出现以下任意情况立即中止测试：
+| Check | Pass/Fail | Notes |
+| --- | --- | --- |
+| IMU orientation is correct |  |  |
+| RC channel directions are correct |  |  |
+| Arming and disarming behavior are correct |  |  |
+| RC failsafe sends motors and servo to the expected safe state |  |  |
+| Servo command cannot hit hard mechanical limits |  |  |
+| Motor order and controller outputs match the mixer |  |  |
+| Logs are saved correctly |  |  |
 
-- 旋臂、翼型、电机座或电池出现松动。
-- 振动、噪声或转速变化异常。
-- 电流超过预设阈值。
-- 电机、ESC、伺服或 BEC 温度异常。
-- 遥控链路不稳定。
-- 控制方向和预期不一致。
-- 高度、漂移或转速无法控制。
-- 任何人员进入安全边界。
+---
 
-## 6. After Each Test
+## ⚙️ 4. Propeller-On Checks
 
-- 先断电，再接近机体。
-- 检查所有紧固件和结构件。
-- 记录电池电压、电机/ESC/伺服温度。
-- 保存日志、视频和参数。
-- 写下是否允许进入下一次测试，以及原因。
+| Check | Pass/Fail | Notes |
+| --- | --- | --- |
+| All people are outside the safety boundary |  |  |
+| Operator wears eye protection |  |  |
+| Aircraft is fixed, captive, or tethered according to the test stage |  |  |
+| Initial throttle limit is set |  |  |
+| Test duration limit is set |  |  |
+| Kill-switch operator is ready |  |  |
+| Fire-safe LiPo handling equipment is present |  |  |
+
+---
+
+## 🛑 5. Immediate Abort Conditions
+
+Stop immediately if any of these occur:
+
+- arm, airfoil, motor mount, or battery loosens;
+- vibration, noise, or spin rate becomes abnormal;
+- current exceeds the test threshold;
+- motor, ESC, servo, or BEC temperature rises unexpectedly;
+- RC link becomes unstable;
+- control direction does not match expectation;
+- height, drift, or spin rate becomes uncontrollable;
+- anyone enters the safety boundary.
+
+---
+
+## 🧾 6. After Each Test
+
+- Disarm and disconnect power before approaching the aircraft.
+- Check all fasteners and structural parts.
+- Record battery voltage and temperatures.
+- Save logs, videos, parameters, and photos.
+- Write whether the next test is allowed and why.
